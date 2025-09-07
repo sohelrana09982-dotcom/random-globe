@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+
+<!-- =================================================================== -->
+<!-- ============ PRIMARY SEO & SEARCH ENGINE META TAGS ================ -->
+<!-- =================================================================== -->
+<title>Compare Two Countries Side-by-Side | Random Globe Country Comparison Tool</title>
+<meta name="description" content="Compare any two countries side-by-side with our interactive tool. Discover fascinating similarities and differences in geography, population, area, and more with Random Globe's dynamic country comparison." />
+<meta name="keywords" content="country comparison, compare countries, country vs country, world facts, geography tool, random globe, population comparison, area comparison, country statistics" />
+<link rel="canonical" href="https://www.yoursite.com/compare.html" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"/>
+<meta name="author" content="Random Globe Team" />
+<meta name="theme-color" content="#0275d8" />
+
+<!-- =================================================================== -->
+<!-- ============ SOCIAL MEDIA SHARING (OPEN GRAPH & TWITTER) ========== -->
+<!-- =================================================================== -->
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Compare Countries Side-by-Side | Random Globe Comparison Tool" />
+<meta property="og:description" content="Discover the world by comparing any two countries! Our tool provides detailed side-by-side comparisons with maps, flags, and key facts." />
+<meta property="og:url" content="https://www.yoursite.com/compare.html" />
+<meta property="og:site_name" content="Random Globe" />
+<meta property="og:image" content="https://www.yoursite.com/assets/og/country-comparison-preview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Random Globe Country Comparison Tool showing two countries side by side" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Compare Countries Side-by-Side | Random Globe Comparison Tool" />
+<meta name="twitter:description" content="Discover the world by comparing any two countries! Our tool provides detailed side-by-side comparisons with maps, flags, and key facts." />
+<meta name="twitter:image" content="https://www.yoursite.com/assets/og/country-comparison-preview.jpg" />
+<meta name="twitter:image:alt" content="Random Globe Country Comparison Tool showing two countries side by side" />
+
+<!-- =================================================================== -->
+<!-- ============ SCHEMA.ORG STRUCTURED DATA (FOR GOOGLE) ============== -->
+<!-- =================================================================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Random Globe Country Comparison Tool",
+  "url": "https://www.yoursite.com/compare.html",
+  "description": "Interactive tool for comparing countries side-by-side with detailed statistics and analysis",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web Browser",
+  "permissions": "browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Random Globe Team"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.yoursite.com/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Country Comparison",
+      "item": "https://www.yoursite.com/compare.html"
+    }
+  ]
+}
+</script>
+
+<!-- Preload critical resources -->
+<link rel="preconnect" href="https://restcountries.com" crossorigin>
+<link rel="preconnect" href="https://flagcdn.com" crossorigin>
+<link rel="preload" href="https://img.icons8.com/color/48/000000/globe--v1.png" as="image">
+
+<style>
+  :root {
+    --blue: #0275d8;
+    --light-blue: #60a5fa;
+    --red: #e74c3c;
+    --green: #10b981;
+    --orange: #ff9800;
+    --gray-light: #f4f4f4;
+    --gray-dark: #111822;
+    --shadow: 0 4px 12px rgba(0,0,0,0.1);
+    --card-bg-light: #fff;
+    --card-bg-dark: #1f2937;
+  }
+  body {
+    background: var(--gray-light);
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    color: #111;
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s, color 0.3s;
+  }
+  body.dark-mode {
+    background: var(--gray-dark);
+    color: #e7e6eb;
+  }
+  
+  /* ================== NAVBAR STYLES (RESPONSIVE) ================== */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 4vw;
+    background: var(--card-bg-light);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-bottom: 1px solid #eee;
+    position: relative;
+  }
+  body.dark-mode .navbar { background: #181d24; border-bottom: 1px solid #374151; }
+  
+  .logo-wrapper .logo {
+    display: flex; align-items: center; font-size: 2.2rem;
+    font-weight: bold; text-decoration: none;
+  }
+  .globe-icon { width: 28px; height: 27px; margin-left: 8px; margin-top: 3px; }
+  
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  
+  .hamburger-menu {
+    display: none;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #333;
+  }
+  body.dark-mode .hamburger-menu { color: #e7e6eb; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .btn {
+    border: none; outline: none; border-radius: 24px;
+    padding: 9px 18px; font-size: 1rem; font-weight: 500; cursor: pointer;
+    box-shadow: 0 1px 3px #0001;
+    transition: all 0.25s; user-select: none; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn.green { background: var(--green); color: #fff; }
+  .btn.blue { background-color: var(--blue); color: #fff; }
+  .btn.black { background: #000; color: #fff; }
+  .btn.red { background-color: var(--red); color: #fff; }
+  .btn.orange { background-color: var(--orange); color: #fff; }
+  .btn:hover { transform: scale(1.05); }
+
+  /* ================== MAIN CONTENT & OTHER STYLES ================== */
+  .main-container {
+    display: flex; flex-direction: column; align-items: center; gap: 24px;
+    margin-top: 30px; width: 100%; max-width: 1200px;
+    margin-left: auto; margin-right: auto; padding: 0 15px;
+    box-sizing: border-box; flex: 1;
+  }
+  .page-header { text-align: center; margin-bottom: 10px; }
+  .page-header h1 { font-size: 2.8rem; color: var(--blue); margin: 0; }
+  .page-header .subtitle { font-size: 1.1rem; color: #666; }
+  
+  .comparison-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+  }
+  .country-card {
+    background: var(--card-bg-light);
+    border-radius: 16px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .flag-container { height: 250px; width: 100%; background-color: #eee; position: relative; }
+  .flag-container img.flag { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-content { padding: 20px 25px; text-align: left; flex-grow: 1; }
+  .country-name { font-size: 2rem; font-weight: bold; color: var(--blue); margin: 0 0 20px 0; }
+  .card-details { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .detail-item .detail-label { font-size: 1rem; font-weight: bold; color: var(--blue); display: block; margin-bottom: 4px; }
+  .detail-item .detail-value { font-size: 1.1rem; }
+  
+  .controls {
+    display: flex; justify-content: center; align-items: center;
+    flex-wrap: wrap; gap: 20px; margin-top: 25px; width: 100%;
+  }
+  #next-comparison-btn, .btn-home-main, .btn-game {
+    font-size: 1.2rem; padding: 14px 40px; min-width: 260px;
+  }
+  
+  .comparison-analysis-container, .about-tool-section {
+    background: var(--card-bg-light);
+    border-radius: 12px; box-shadow: var(--shadow); padding: 20px 25px;
+    margin-top: 24px; text-align: left; max-width: 800px;
+    width: 100%; margin-left: auto; margin-right: auto;
+  }
+  .section-title {
+    font-size: 1.4rem; color: var(--blue); margin-top: 0;
+    margin-bottom: 10px; padding-bottom: 5px; border-bottom: 2px solid #eee;
+  }
+  .comparison-analysis-container p, .about-tool-section p { font-size: 1.1rem; line-height: 1.7; margin-bottom: 10px; }
+  
+  /* Dark Mode Styles */
+  body.dark-mode .page-header h1 { color: var(--light-blue); }
+  body.dark-mode .page-header .subtitle { color: #999; }
+  body.dark-mode .country-card, body.dark-mode .controls, body.dark-mode .comparison-analysis-container, body.dark-mode .about-tool-section { background: var(--card-bg-dark); }
+  body.dark-mode .country-name, body.dark-mode .detail-item .detail-label, body.dark-mode .section-title { color: var(--light-blue); }
+
+  /* ================== FOOTER STYLES ================== */
+  footer { background: #292f40; color: #fff; padding: 30px 0 40px 0; text-align: center; font-size: 1em; margin-top: 40px; }
+  .footer-btn-row { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; flex-wrap: wrap; }
+  .footer-btn { padding: 6px 14px; font-size: 0.9rem; border-radius: 12px; cursor: pointer; background: linear-gradient(90deg,#06b6d4,#16e4ba); border: none; color: #fff; box-shadow: 0 2px 8px #0bbcbc7a; transition: transform 0.25s; text-decoration: none; }
+  .footer-btn:hover { transform: scale(1.05); }
+  .footer-note { color: #ccc; font-size: 0.85rem; text-align: center; }
+  
+  /* ================== RESPONSIVE MEDIA QUERIES ================== */
+  
+  /* For Tablet and Mobile */
+  @media (max-width: 768px) {
+    .hamburger-menu {
+      display: block;
+    }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: var(--card-bg-light);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      flex-direction: column;
+      align-items: stretch;
+      width: 250px;
+      padding: 10px;
+      gap: 12px;
+      z-index: 100;
+    }
+    body.dark-mode .nav-links {
+        background: #181d24;
+    }
+    .nav-links.open {
+      display: flex;
+    }
+    .nav-links .btn {
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+    }
+    
+    .comparison-grid-container { grid-template-columns: 1fr; }
+    .country-name { font-size: 1.7rem; }
+    .flag-container { height: 220px; }
+    .page-header h1 { font-size: 2.2rem; }
+    #next-comparison-btn, .btn-home-main, .btn-game { width: 100%; min-width: auto; }
+    .controls { flex-direction: column; }
+  }
+
+  /* For Small Mobiles */
+  @media (max-width: 480px) {
+    .logo-wrapper .logo { font-size: 1.8rem; }
+    .card-details { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="dark-mode">
+<nav class="navbar">
+  <div class="logo-wrapper">
+    <a href="index.html" class="logo">
+      <span style="color:#06b6d4">Random</span>
+      <span style="background: linear-gradient(90deg,#ff4e50,#ffdb3a,#00e3ae,#53a0fd,#ed6ea0,#ec8c69); -webkit-background-clip: text; color: transparent;">Globe</span>
+      <img src="https://img.icons8.com/color/48/000000/globe--v1.png" class="globe-icon" alt="Random Globe Logo - World Icon" width="28" height="27" loading="lazy"/>
+    </a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-links" id="navLinks">
+      <a href="blog.html" class="btn black">Blog</a>
+      <a href="quiz.html" class="btn blue">Quiz</a> 
+      <a href="country-details.html" class="btn green">Explore</a>
+      <a href="index.html" class="btn red">Home</a> 
+    </div>
+    <button id="darkModeBtn" class="btn black">Light Mode</button>
+    <button class="hamburger-menu" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<main class="main-container">
+    <div class="page-header">
+        <h1>Compare Two Countries Side-by-Side</h1>
+        <p class="subtitle">Discover fascinating differences and similarities between nations with Random Globe</p>
+    </div>
+    
+    <div id="comparison-results"><p>Loading country data...</p></div>
+    
+    <div class="controls">
+        <button id="next-comparison-btn" class="btn green">Generate New Comparison</button>
+        <a href="index.html" class="btn blue btn-home-main">Go to Home</a> 
+        <a href="game.html" class="btn orange btn-game">Play Game</a>
+    </div>
+    
+    <div class="comparison-analysis-container">
+        <h2 class="section-title">✔️ Similarities</h2>
+        <p id="similarities-text">Generating analysis...</p>
+        <h2 class="section-title" style="margin-top: 20px;">🆚 Differences</h2>
+        <p id="differences-text">Generating analysis...</p>
+    </div>
+    
+    <section class="about-tool-section">
+  <h2 class="section-title">Why Compare Countries?</h2>
+  <p>
+    Every country has its own unique story — from geography and culture to 
+    economy and daily life. By comparing two nations side-by-side, you can 
+    quickly understand how they are similar and how they differ.
+  </p>
+  <p>
+    Travelers use country comparison to plan their trips more wisely, 
+    students use it for research and learning, and curious explorers enjoy 
+    discovering surprising global facts. Whether you are checking population 
+    size, land area, or cultural traits, our tool helps you see the bigger 
+    picture.
+  </p>
+  <p>
+    Comparing countries also highlights how global diversity shapes our 
+    world. Understanding these differences builds appreciation for other 
+    cultures and can even guide decisions in business, education, and 
+    international relations.
+  </p>
+  <p>
+    Use this free comparison tool as a fun and educational way to broaden 
+    your global knowledge — and maybe even find your next travel destination!
+    Read our 
+    <a href="blog.html" style="color: var(--blue);">travel guides on the blog</a>, 
+    <a href="country-details.html" style="color: var(--blue);">explore individual countries</a>, 
+    or <a href="quiz.html" style="color: var(--blue);">test your knowledge with our geography quiz</a>.
+  </p>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-btn-row">
+      <a href="terms.html" class="footer-btn">Terms & Conditions</a>
+      <a href="privacy.html" class="footer-btn">Privacy Policy</a>
+      <a href="contact.html" class="footer-btn">Contact Us</a>
+      <a href="about_us.html" class="footer-btn">About Random Globe</a>
+    </div>
+    <div class="footer-note">© 2025 Random Globe | All Rights Reserved | <a href="index.html" style="color: #ccc;">Explore more countries</a></div>
+</footer>
+
+<script>
+  // ================== NAVBAR & UI SCRIPT ==================
+  const darkModeBtn = document.getElementById('darkModeBtn');
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+
+  // Dark Mode Toggle
+  darkModeBtn.onclick = () => {
+    document.body.classList.toggle('dark-mode');
+    darkModeBtn.textContent = document.body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
+  };
+  
+  // Hamburger Menu Toggle
+  hamburgerBtn.addEventListener('click', () => {
+    const isExpanded = navLinks.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', isExpanded);
+  });
+
+  // ================== COMPARISON LOGIC SCRIPT ==================
+  const resultsContainer = document.getElementById('comparison-results');
+  const nextComparisonBtn = document.getElementById('next-comparison-btn');
+  const similaritiesText = document.getElementById('similarities-text');
+  const differencesText = document.getElementById('differences-text');
+  let countryBank = [];
+
+  const localCountryData = [
+    { name: 'Japan', capital: 'Tokyo', population: 125800000, continent: 'Asia', flag: 'https://flagcdn.com/w320/jp.png', area: 377975, subregion: 'Eastern Asia', landlocked: false },
+    { name: 'Switzerland', capital: 'Bern', population: 8655000, continent: 'Europe', flag: 'https://flagcdn.com/w320/ch.png', area: 41285, subregion: 'Western Europe', landlocked: true },
+    { name: 'Brazil', capital: 'Brasília', population: 212559409, continent: 'South America', flag: 'https://flagcdn.com/w320/br.png', area: 8515767, subregion: 'South America', landlocked: false },
+    { name: 'Egypt', capital: 'Cairo', population: 102334403, continent: 'Africa', flag: 'https://flagcdn.com/w320/eg.png', area: 1002450, subregion: 'Northern Africa', landlocked: false },
+    { name: 'Canada', capital: 'Ottawa', population: 38005238, continent: 'North America', flag: 'https://flagcdn.com/w320/ca.png', area: 9984670, subregion: 'Northern America', landlocked: false }
+  ];
+
+  async function loadCountries() {
+    try {
+      const response = await fetch('https://restcountries.com/v3.1/all?fields=name,capital,population,continents,flags,area,subregion,landlocked');
+      if (!response.ok) throw new Error('Network response failed.');
+      const data = await response.json();
+      countryBank = data.map(c => ({
+        name: c.name.common, 
+        capital: c.capital?.[0] || 'N/A', 
+        population: c.population,
+        continent: c.continents?.[0] || 'N/A', 
+        flag: c.flags.svg || c.flags.png, 
+        area: c.area,
+        subregion: c.subregion || 'N/A', 
+        landlocked: c.landlocked
+      })).filter(c => c.capital !== 'N/A' && c.continent !== 'Antarctica' && c.area > 0);
+    } catch (error) {
+      console.error("Could not fetch from API. Using local fallback data.", error);
+      countryBank = localCountryData;
+    }
+  }
+
+  function createCountryCardHTML(country) {
+    return `<div class="country-card">
+        <div class="flag-container">
+          <img src="${country.flag}" alt="Flag of ${country.name}" class="flag" loading="lazy" width="400" height="250">
+        </div>
+        <div class="card-content">
+          <h2 class="country-name">${country.name}</h2>
+          <div class="card-details">
+            <div class="detail-item"><span class="detail-label">Capital</span><span class="detail-value">${country.capital}</span></div>
+            <div class="detail-item"><span class="detail-label">Continent</span><span class="detail-value">${country.continent}</span></div>
+            <div class="detail-item"><span class="detail-label">Population</span><span class="detail-value">${country.population.toLocaleString()}</span></div>
+            <div class="detail-item"><span class="detail-label">Area</span><span class="detail-value">${country.area.toLocaleString()} km²</span></div>
+            <div class="detail-item"><span class="detail-label">Subregion</span><span class="detail-value">${country.subregion}</span></div>
+            <div class="detail-item"><span class="detail-label">Coastline</span><span class="detail-value">${country.landlocked ? 'Landlocked' : 'Has coastline'}</span></div>
+          </div>
+        </div>
+      </div>`;
+  }
+  
+  function updateComparisonAnalysis(c1, c2) {
+    let similarities = '', differences = '';
+    
+    // Continent and region comparison
+    if (c1.continent === c2.continent) {
+        similarities += `Both ${c1.name} and ${c2.name} are located in <strong>${c1.continent}</strong>. `;
+        if (c1.subregion === c2.subregion) {
+            similarities += `They are also both part of <strong>${c1.subregion}</strong>. `;
+        } else {
+            differences += `While both are in ${c1.continent}, ${c1.name} is in <strong>${c1.subregion}</strong> while ${c2.name} is in <strong>${c2.subregion}</strong>. `;
+        }
+    } else { 
+        differences += `${c1.name} is in <strong>${c1.continent}</strong>, while ${c2.name} is in <strong>${c2.continent}</strong>. `; 
+    }
+    
+    // Landlocked comparison
+    if (c1.landlocked === c2.landlocked) {
+        similarities += `Both countries ${c1.landlocked ? "are landlocked" : "have coastlines"}. `;
+    } else { 
+        differences += `<strong>${c1.landlocked ? c1.name : c2.name}</strong> is landlocked, while <strong>${!c1.landlocked ? c1.name : c2.name}</strong> has coastline access. `; 
+    }
+    
+    // Population comparison
+    const popRatio = Math.max(c1.population, c2.population) / Math.min(c1.population, c2.population);
+    if (popRatio > 1.2) {
+        const [larger, smaller] = c1.population > c2.population ? [c1, c2] : [c2, c1];
+        differences += `<strong>${larger.name}</strong> has about <strong>${popRatio.toFixed(1)} times</strong> more people than ${smaller.name} `;
+        differences += `(${larger.population.toLocaleString()} vs ${smaller.population.toLocaleString()}). `;
+    } else {
+        similarities += `Both countries have relatively similar population sizes. `;
+    }
+    
+    // Area comparison
+    const areaRatio = Math.max(c1.area, c2.area) / Math.min(c1.area, c2.area);
+    if (areaRatio > 1.2) {
+        const [larger, smaller] = c1.area > c2.area ? [c1, c2] : [c2, c1];
+        differences += `<strong>${larger.name}</strong> is about <strong>${areaRatio.toFixed(1)} times</strong> larger than ${smaller.name} `;
+        differences += `(${larger.area.toLocaleString()} km² vs ${smaller.area.toLocaleString()} km²).`;
+    } else {
+        similarities += `The countries have relatively similar land areas.`;
+    }
+    
+    similaritiesText.innerHTML = similarities || 'No significant similarities found between these two countries.';
+    differencesText.innerHTML = differences || 'No significant differences found between these two countries.';
+  }
+
+  function generateComparison() {
+    if (countryBank.length < 2) { 
+      resultsContainer.innerHTML = '<p>Not enough country data available. Please try again later.</p>'; 
+      return; 
+    }
+    
+    let i1 = Math.floor(Math.random() * countryBank.length), i2;
+    do { 
+      i2 = Math.floor(Math.random() * countryBank.length); 
+    } while (i1 === i2);
+    
+    const [c1, c2] = [countryBank[i1], countryBank[i2]];
+    
+    // Update page title with comparison keywords
+    document.title = `Compare ${c1.name} vs ${c2.name} - Population, Area & Facts | Random Globe`;
+    
+    resultsContainer.innerHTML = `
+      <div class="comparison-grid-container">
+        ${createCountryCardHTML(c1)}
+        ${createCountryCardHTML(c2)}
+      </div>
+    `;
+    
+    updateComparisonAnalysis(c1, c2);
+  }
+
+  nextComparisonBtn.onclick = generateComparison;
+  
+  window.onload = async () => { 
+    await loadCountries(); 
+    generateComparison(); 
+  };
+</script>
+</body>
+</html>

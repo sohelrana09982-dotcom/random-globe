@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore fascinating country insights, travel guides, and cultural content from around the world with Random Globe Explorer.">
+    <title>Country Insights & Travel Guides | Random Globe Explorer</title>
+    
+    <!-- Schema markup for the entire website -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Random Globe Explorer",
+      "url": "https://www.randomglobeexplorer.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.randomglobeexplorer.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root{
+            --primary:#3498db;--secondary:#2ecc71;--accent:#e74c3c;--dark:#2c3e50;--light:#ecf0f1;--gray:#95a5a6;
+            /* Article palette */
+            --badge:#1abc9c;--guide:#8e44ad;--travel:#e67e22;--edu:#16a085;--chip-bg:#f2f6ff;
+            --card-bg:#ffffff;--card-hover:#f8fbff;--border:#e9eef6;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+        body{background:#f8f9fa;color:#333;line-height:1.6}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+        /* Header */
+        header{background:linear-gradient(135deg,var(--primary),var(--dark));color:#fff;padding:20px 0;box-shadow:0 4px 12px rgba(0,0,0,.1);position:sticky;top:0;z-index:100}
+        .header-content{display:flex;justify-content:space-between;align-items:center}
+        .logo{font-size:28px;font-weight:700}.logo span{color:var(--secondary)}
+        nav ul{display:flex;list-style:none}
+        nav ul li{margin-left:25px}
+        nav ul li a{color:#fff;text-decoration:none;font-weight:500;transition:.3s;padding:8px 15px;border-radius:30px}
+        nav ul li a:hover,nav ul li a.active{color:#fff;background:rgba(255,255,255,.2);box-shadow:0 4px 8px rgba(0,0,0,.2)}
+
+        /* Hero */
+        .hero{background:url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;color:#fff;padding:100px 0;text-align:center;position:relative}
+        .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
+        .hero-content{position:relative;z-index:1}
+        .hero h1{font-size:48px;margin-bottom:20px}
+        .hero p{font-size:20px;max-width:700px;margin:0 auto 30px}
+        .btn{display:inline-block;background:var(--secondary);color:#fff;padding:14px 35px;border-radius:30px;text-decoration:none;font-weight:600;transition:.3s;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+        .btn:hover{background:#27ae60;transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.2)}
+
+        /* Section title */
+        .section-title{text-align:center;margin:60px 0 30px;color:var(--dark);font-size:36px;position:relative}
+        .section-title::after{content:"";display:block;width:90px;height:4px;background:var(--secondary);margin:15px auto;border-radius:2px}
+
+        /* ===== Image‑free Article Cards (more accessible & colorful) ===== */
+        .article-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;margin:25px 0}
+        .article-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 8px 16px rgba(0,0,0,.06);transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+        .article-card:focus-within{outline:3px solid rgba(52,152,219,.35)}
+        .article-card:hover{transform:translateY(-6px);box-shadow:0 16px 28px rgba(0,0,0,.12);border-color:#d9e6ff;background:var(--card-hover)}
+
+        /* Colored header band */
+        .article-header{display:flex;align-items:center;gap:14px;padding:16px 18px;background:linear-gradient(135deg,#f3f7ff,#eefaff)}
+        .article-header .avatar{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#fff;border:1px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+        .article-header .badge{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.3px;padding:6px 10px;border-radius:999px;color:#fff}
+        .badge.guide{background:var(--guide)}
+        .badge.travel{background:var(--travel)}
+        .badge.edu{background:var(--edu)}
+
+        .article-body{padding:18px 18px 16px}
+        .article-title{font-size:20px;line-height:1.35;margin:6px 0 10px;color:#1f2a44}
+        .article-sub{color:#5b6b83;font-size:15px;margin-bottom:14px}
+
+        .meta{display:flex;align-items:center;gap:12px;font-size:13px;color:#6b7a92;margin-bottom:14px}
+        .meta i{font-size:14px}
+
+        .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+        .chip{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--chip-bg);border:1px solid #e2e8f6}
+
+        .card-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+        .read-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--primary)}
+        .read-link:hover{color:var(--accent)}
+        .cta{border:0;background:var(--badge);color:#fff;font-weight:700;padding:10px 14px;border-radius:10px;cursor:pointer;transition:.2s}
+        .cta:hover{filter:brightness(.95)}
+
+        /* Feature cards (unchanged visuals) */
+        .feature-cards{display:flex;justify-content:center;gap:25px;margin:60px 0;flex-wrap:wrap}
+        .feature-card{background:linear-gradient(135deg,var(--primary),var(--dark));color:#fff;padding:30px;border-radius:12px;text-align:center;width:270px;box-shadow:0 8px 20px rgba(0,0,0,.15);transition:transform .3s ease}
+        .feature-card:hover{transform:translateY(-8px)}
+        .feature-icon{font-size:40px;margin-bottom:20px;color:#fff}
+        .feature-card h3{margin-bottom:15px;font-size:22px}
+        .feature-card p{margin-bottom:20px;font-size:15px;opacity:.9}
+        .feature-btn{display:inline-block;background:rgba(255,255,255,.2);color:#fff;padding:10px 20px;border-radius:30px;text-decoration:none;font-weight:500;transition:.3s}
+        .feature-btn:hover{background:rgba(255,255,255,.3)}
+        .feature-card:nth-child(1){background:linear-gradient(135deg,#3498db,#2c3e50)}
+        .feature-card:nth-child(2){background:linear-gradient(135deg,#e74c3c,#c0392b)}
+        .feature-card:nth-child(3){background:linear-gradient(135deg,#2ecc71,#27ae60)}
+        .feature-card:nth-child(4){background:linear-gradient(135deg,#9b59b6,#8e44ad)}
+
+        /* Categories */
+        .categories{display:flex;justify-content:center;flex-wrap:wrap;gap:25px;margin:40px 0}
+        .category{background:#fff;padding:30px;border-radius:12px;text-align:center;width:280px;box-shadow:0 8px 20px rgba(0,0,0,.1);transition:.3s;cursor:pointer}
+        .category:hover{transform:translateY(-5px);box-shadow:0 12px 25px rgba(0,0,0,.15)}
+        .category-icon{font-size:50px;color:var(--primary);margin-bottom:20px}
+        .category h3{margin-bottom:15px;color:var(--dark);font-size:22px}
+        .category p{color:var(--gray);font-size:16px;line-height:1.5}
+
+        /* Footer */
+        footer{background:var(--dark);color:#fff;padding:60px 0 25px;margin-top:80px}
+        .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;margin-bottom:40px}
+        .footer-section h3{font-size:22px;margin-bottom:25px;position:relative;padding-bottom:12px}
+        .footer-section h3::after{content:"";position:absolute;bottom:0;left:0;width:50px;height:3px;background:var(--secondary)}
+        .footer-links{list-style:none}
+        .footer-links li{margin-bottom:12px}
+        .footer-links a{color:#ddd;text-decoration:none;transition:.3s;font-size:16px}
+        .footer-links a:hover{color:var(--secondary)}
+        .social-icons{display:flex;gap:15px;margin-top:20px}
+        .social-icons a{color:#fff;background:rgba(255,255,255,.1);width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s;font-size:18px}
+        .social-icons a:hover{background:var(--primary);transform:translateY(-3px)}
+        .footer-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.1);font-size:15px;opacity:.8}
+
+        /* Back to top */
+        .back-to-top{position:fixed;bottom:30px;right:30px;width:55px;height:55px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transition:.3s;z-index:99;box-shadow:0 5px 15px rgba(0,0,0,.2);font-size:20px}
+        .back-to-top.show{opacity:1;visibility:visible}
+        .back-to-top:hover{background:var(--dark);transform:translateY(-5px)}
+
+        /* Responsive */
+        @media (max-width:900px){.article-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}.feature-card{width:250px}}
+        @media (max-width:768px){.header-content{flex-direction:column;text-align:center}nav ul{margin-top:20px;justify-content:center;flex-wrap:wrap}nav ul li{margin:8px 12px}.hero{padding:80px 0}.hero h1{font-size:36px}.hero p{font-size:18px}.categories{flex-direction:column;align-items:center}.category{width:100%;max-width:400px}.feature-cards{flex-direction:column;align-items:center}.feature-card{width:100%;max-width:400px}}
+        @media (max-width:480px){.hero h1{font-size:32px}.section-title{font-size:28px}nav ul li{margin:5px 8px}nav ul li a{padding:6px 12px;font-size:14px}}
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-content">
+        <div class="logo">Random<span>Globe</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="country-details.html" class="active">Random Country</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="about_us.html">About</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Discover the World Through Our Articles</h1>
+        <p>Explore fascinating facts, travel guides, and cultural insights from countries around the globe.</p>
+        <a href="country-details.html" class="btn">Try Our Country Generator</a>
+    </div>
+</section>
+
+<section class="container">
+    <div class="feature-cards">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-globe-americas"></i></div>
+            <h3>Explore Countries</h3>
+            <p>Discover detailed information about countries worldwide</p>
+            <a href="index.html" class="feature-btn">Explore Now</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-random"></i></div>
+            <h3>Random Country</h3>
+            <p>Let fate decide your next travel destination</p>
+            <a href="country-details.html" class="feature-btn">Try It</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-exchange-alt"></i></div>
+            <h3>Compare Countries</h3>
+            <p>See how countries stack up against each other</p>
+            <a href="compare.html" class="feature-btn">Compare</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-brain"></i></div>
+            <h3>Test Your Knowledge</h3>
+            <p>Challenge yourself with our geography quiz</p>
+            <a href="quiz.html" class="feature-btn">Take Quiz</a>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Featured Articles</h2>
+    <div class="article-grid">
+        
+        <!-- France article with CORRECTED link -->
+        <article class="article-card" itemscope itemtype="https://schema.org/BlogPosting">
+            <div class="article-header">
+                <div class="avatar" aria-hidden="true">🇫🇷</div>
+                <strong>France Essentials</strong>
+                <span class="badge guide">GUIDE</span>
+            </div>
+            <div class="article-body">
+                <h3 class="article-title" itemprop="headline">10 Surprising Facts That Define France Today</h3>
+                <p class="article-sub" itemprop="description">From baguettes to bullet trains — modern tidbits that reveal France's character beyond clichés.</p>
+                <div class="meta"><i class="fa-solid fa-tag"></i><span itemprop="keywords">Culture</span></div>
+                <div class="chips">
+                    <span class="chip">Cuisine</span>
+                    <span class="chip">History</span>
+                    <span class="chip">Lifestyle</span>
+                </div>
+                <div class="card-actions">
+                    <a class="read-link" href="facts-about-france.html" aria-label="Read 10 Surprising Facts That Define France Today">Read more <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="cta" type="button" onclick="location.href='facts-about-france.html'">Open</button>
+                </div>
+            </div>
+            <meta itemprop="datePublished" content="2025-03-15">
+            <meta itemprop="author" content="Random Globe Explorer">
+        </article>
+
+        <!-- Japan article with schema and improved content -->
+        <article class="article-card" itemscope itemtype="https://schema.org/BlogPosting">
+            <div class="article-header">
+                <div class="avatar" aria-hidden="true">🇯🇵</div>
+                <strong>Japan Destinations</strong>
+                <span class="badge travel">TRAVEL</span>
+            </div>
+            <div class="article-body">
+                <h3 class="article-title" itemprop="headline">Where to Go in Japan: A First‑Timer's Perfect Itinerary</h3>
+                <p class="article-sub" itemprop="description">Temples, neon, nature — stitch together Kyoto, Tokyo, and beyond without wasting travel days.</p>
+                <div class="meta"><i class="fa-solid fa-tag"></i><span itemprop="keywords">Itinerary</span></div>
+                <div class="chips">
+                    <span class="chip">Kyoto</span>
+                    <span class="chip">Tokyo</span>
+                    <span class="chip">Rail Pass</span>
+                </div>
+                <div class="card-actions">
+                    <a class="read-link" href="/blog/top-places-in-japan.html">Read more <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="cta" type="button" onclick="location.href='/blog/top-places-in-japan.html'">Open</button>
+                </div>
+            </div>
+            <meta itemprop="datePublished" content="2025-03-10">
+            <meta itemprop="author" content="Random Globe Explorer">
+        </article>
+
+        <!-- Brazil article with schema and improved content -->
+        <article class="article-card" itemscope itemtype="https://schema.org/BlogPosting">
+            <div class="article-header">
+                <div class="avatar" aria-hidden="true">🇧🇷</div>
+                <strong>Brazil Culture</strong>
+                <span class="badge guide">GUIDE</span>
+            </div>
+            <div class="article-body">
+                <h3 class="article-title" itemprop="headline">Brazilian Traditions: Festivals, Music, and Everyday Joy</h3>
+                <p class="article-sub" itemprop="description">Carnival energy meets daily rituals — understand the rhythm that powers Brazil all year.</p>
+                <div class="meta"><i class="fa-solid fa-tag"></i><span itemprop="keywords">Culture</span></div>
+                <div class="chips">
+                    <span class="chip">Carnival</span>
+                    <span class="chip">Samba</span>
+                    <span class="chip">Festivals</span>
+                </div>
+                <div class="card-actions">
+                    <a class="read-link" href="/blog/culture-of-brazil.html">Read more <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="cta" type="button" onclick="location.href='/blog/culture-of-brazil.html'">Open</button>
+                </div>
+            </div>
+            <meta itemprop="datePublished" content="2025-03-05">
+            <meta itemprop="author" content="Random Globe Explorer">
+        </article>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Travel Guides</h2>
+    <div class="article-grid">
+        <!-- Thailand article with schema and improved content -->
+        <article class="article-card" itemscope itemtype="https://schema.org/BlogPosting">
+            <div class="article-header">
+                <div class="avatar" aria-hidden="true">🇹🇭</div>
+                <strong>Thailand Budget</strong>
+                <span class="badge travel">TRAVEL</span>
+            </div>
+            <div class="article-body">
+                <h3 class="article-title" itemprop="headline">Thailand on $25/Day: Routes, Food Hacks, & Stays</h3>
+                <p class="article-sub" itemprop="description">Maximize beaches and temples while keeping your daily spend genuinely low.</p>
+                <div class="meta"><i class="fa-solid fa-tag"></i><span itemprop="keywords">Backpacking</span></div>
+                <div class="chips">
+                    <span class="chip">Street Food</span>
+                    <span class="chip">Hostels</span>
+                    <span class="chip">Transit</span>
+                </div>
+                <div class="card-actions">
+                    <a class="read-link" href="/blog/thailand-budget-guide.html">Read more <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="cta" type="button" onclick="location.href='/blog/thailand-budget-guide.html'">Open</button>
+                </div>
+            </div>
+            <meta itemprop="datePublished" content="2025-02-28">
+            <meta itemprop="author" content="Random Globe Explorer">
+        </article>
+
+        <!-- Italy article with schema and improved content -->
+        <article class="article-card" itemscope itemtype="https://schema.org/BlogPosting">
+            <div class="article-header">
+                <div class="avatar" aria-hidden="true">🇮🇹</div>
+                <strong>Italy Deep Cuts</strong>
+                <span class="badge guide">GUIDE</span>
+            </div>
+            <div class="article-body">
+                <h3 class="article-title" itemprop="headline">Italy's Hidden Gems: Small Towns with Big Charm</h3>
+                <p class="article-sub" itemprop="description">Escape the crowds: slow travel routes through hilltop villages and coastal corners.</p>
+                <div class="meta"><i class="fa-solid fa-tag"></i><span itemprop="keywords">Slow Travel</span></div>
+                <div class="chips">
+                    <span class="chip">Umbria</span>
+                    <span class="chip">Puglia</span>
+                    <span class="chip">Liguria</span>
+                </div>
+                <div class="card-actions">
+                    <a class="read-link" href="/blog/italy-hidden-gems.html">Read more <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="cta" type="button" onclick="location.href='/blog/italy-hidden-gems.html'">Open</button>
+                </div>
+            </div>
+            <meta itemprop="datePublished" content="2025-02-22">
+            <meta itemprop="author" content="Random Globe Explorer">
+        </article>
+
+        <!-- Norway article with schema and improved content -->
+        <article class="article-card" itemscope itemtype="https://schema.org/BlogPosting">
+            <div class="article-header">
+                <div class="avatar" aria-hidden="true">🇳🇴</div>
+                <strong>Norway Lights</strong>
+                <span class="badge travel">TRAVEL</span>
+            </div>
+            <div class="article-body">
+                <h3 class="article-title" itemprop="headline">Northern Lights in Norway: Plan, Track, and See</h3>
+                <p class="article-sub" itemprop="description">Best months, best towns, and real tips to boost your Aurora chances.</p>
+                <div class="meta"><i class="fa-solid fa-tag"></i><span itemprop="keywords">Nature</span></div>
+                <div class="chips">
+                    <span class="chip">Tromsø</span>
+                    <span class="chip">Lofoten</span>
+                    <span class="chip">Aurora Apps</span>
+                </div>
+                <div class="card-actions">
+                    <a class="read-link" href="/blog/northern-lights-norway.html">Read more <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="cta" type="button" onclick="location.href='/blog/northern-lights-norway.html'">Open</button>
+                </div>
+            </div>
+            <meta itemprop="datePublished" content="2025-02-15">
+            <meta itemprop="author" content="Random Globe Explorer">
+        </article>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Educational Content</h2>
+    <div class="article-grid">
+        <!-- Capital article with schema and improved content -->
+        <article class="article-card" itemscope itemtype="https://schema.org/BlogPosting">
+            <div class="article-header">
+                <div class="avatar" aria-hidden="true">🗺️</div>
+                <strong>Capital Mastery</strong>
+                <span class="badge edu">EDU</span>
+            </div>
+            <div class="article-body">
+                <h3 class="article-title" itemprop="headline">Memorize Country Capitals in 10 Minutes</h3>
+                <p class="article-sub" itemprop="description">Use mnemonics and map patterns to lock capitals in fast.</p>
+                <div class="meta"><i class="fa-solid fa-tag"></i><span itemprop="keywords">Study</span></div>
+                <div class="chips">
+                    <span class="chip">Mnemonics</span>
+                    <span class="chip">Flashcards</span>
+                    <span class="chip">Practice</span>
+                </div>
+                <div class="card-actions">
+                    <a class="read-link" href="/blog/learn-capitals.html">Read more <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="cta" type="button" onclick="location.href='/blog/learn-capitals.html'">Open</button>
+                </div>
+            </div>
+            <meta itemprop="datePublished" content="2025-02-10">
+            <meta itemprop="author" content="Random Globe Explorer">
+        </article>
+
+        <!-- Flag article with schema and improved content -->
+        <article class="article-card" itemscope itemtype="https://schema.org/BlogPosting">
+            <div class="article-header">
+                <div class="avatar" aria-hidden="true">🚩</div>
+                <strong>Flag Stories</strong>
+                <span class="badge edu">EDU</span>
+            </div>
+            <div class="article-body">
+                <h3 class="article-title" itemprop="headline">What National Flags Really Mean</h3>
+                <p class="article-sub" itemprop="description">Decode colors, shapes, and symbols to read a flag like a historian.</p>
+                <div class="meta"><i class="fa-solid fa-tag"></i><span itemprop="keywords">Symbols</span></div>
+                <div class="chips">
+                    <span class="chip">Heraldry</span>
+                    <span class="chip">Colors</span>
+                    <span class="chip">History</span>
+                </div>
+                <div class="card-actions">
+                    <a class="read-link" href="/blog/flag-stories.html">Read more <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="cta" type="button" onclick="location.href='/blog/flag-stories.html'">Open</button>
+                </div>
+            </div>
+            <meta itemprop="datePublished" content="2025-02-05">
+            <meta itemprop="author" content="Random Globe Explorer">
+        </article>
+
+        <!-- Quiz article with schema and improved content -->
+        <article class="article-card" itemscope itemtype="https://schema.org/BlogPosting">
+            <div class="article-header">
+                <div class="avatar" aria-hidden="true">🧭</div>
+                <strong>Geo Quiz</strong>
+                <span class="badge edu">EDU</span>
+            </div>
+            <div class="article-body">
+                <h3 class="article-title" itemprop="headline">World Geography Quiz: Score 8/10 or Better</h3>
+                <p class="article-sub" itemprop="description">A quick challenge covering capitals, borders, and landmarks.</p>
+                <div class="meta"><i class="fa-solid fa-tag"></i><span itemprop="keywords">Quiz</span></div>
+                <div class="chips">
+                    <span class="chip">Capitals</span>
+                    <span class="chip">Borders</span>
+                    <span class="chip">Landmarks</span>
+                </div>
+                <div class="card-actions">
+                    <a class="read-link" href="/blog/geography-quiz.html">Start quiz <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="cta" type="button" onclick="location.href='/blog/geography-quiz.html'">Open</button>
+                </div>
+            </div>
+            <meta itemprop="datePublished" content="2025-02-01">
+            <meta itemprop="author" content="Random Globe Explorer">
+        </article>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Random Globe</h3>
+                <p>Your ultimate resource for discovering countries, cultures, and travel destinations around the world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="country-details.html">Random Country Generator</a></li>
+                    <li><a href="blog.html">Blog & Articles</a></li>
+                    <li><a href="compare.html">Compare Countries</a></li>
+                    <li><a href="quiz.html">Geography Quiz</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="about_us.html">About</a></li>
+
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <p>Stay connected with us on social media for daily country facts and travel inspiration.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Random Globe. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<div class="back-to-top" id="backToTop" role="button" aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</div>
+
+<script>
+// Back to top button
+const backToTopButton=document.getElementById('backToTop');
+window.addEventListener('scroll',()=>{if(window.pageYOffset>300){backToTopButton.classList.add('show')}else{backToTopButton.classList.remove('show')}});
+backToTopButton.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'})});
+
+// Category filtering (placeholder)
+const categories=document.querySelectorAll('.category');
+categories.forEach(category=>{category.addEventListener('click',()=>{const t=category.getAttribute('data-category');alert(`Filtering by ${t} content - This feature is coming soon!`)})});
+
+// Reveal animation on scroll
+const observerOptions={threshold:.1,rootMargin:'0px 0px -50px 0px'};
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity=1;entry.target.style.transform='translateY(0)'}})},observerOptions);
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const cards=document.querySelectorAll('.article-card');
+  cards.forEach(c=>{c.style.opacity=0;c.style.transform='translateY(20px)';c.style.transition='opacity .5s ease, transform .5s ease';observer.observe(c)});
+});
+</script>
+</body>
+</html>

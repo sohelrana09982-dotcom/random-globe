@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Random Globe — Interactive Geography Game | Learn World Countries</title>
+  <meta name="description" content="Explore world geography with Random Globe - an interactive educational game. Discover countries, learn capitals, populations, and continents while playing. Perfect for students and geography enthusiasts." />
+  <meta name="keywords" content="geography game, world countries, educational game, learn capitals, interactive globe, geography quiz, world map game" />
+  <meta name="author" content="Random Globe" />
+  <meta name="robots" content="index, follow" />
+  
+  <style>
+    :root {
+      --bg0: #0f172a;
+      --bg1: #111827;
+      --ink: #e5e7eb;
+      --accent: #84cc16;
+      --notification-bg: rgba(15, 23, 42, 0.95);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: radial-gradient(60% 80% at 50% 20%, #1f2937 0%, var(--bg0) 45%, var(--bg1) 100%);
+      color: var(--ink);
+      font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      backdrop-filter: saturate(120%) blur(6px);
+      z-index: 50;
+    }
+    header h1 {
+      font-weight: 800;
+      margin: 0;
+      font-size: clamp(22px, 3vw, 36px);
+    }
+    header h1 .lime {
+      color: var(--accent);
+    }
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-buttons a {
+      background: #0f172a;
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .nav-buttons a:hover {
+      background: #1e293b;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 12px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      padding: 14px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    #game-container {
+      position: relative;
+      width: 100%;
+    }
+    canvas {
+      width: 100%;
+      height: min(68vh, 560px);
+      display: block;
+      background: #0a0a0a;
+      border-radius: 12px;
+      touch-action: none;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .left-controls, .right-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(132, 204, 22, 0.14);
+      color: #d9f99d;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+    input[type="range"] {
+      width: 150px;
+    }
+    button {
+      background: #0f172a;
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    button:hover {
+      background: #1e293b;
+      transform: translateY(-2px);
+    }
+    .mode-btn {
+      opacity: 0.85;
+    }
+    .mode-btn.active {
+      outline: 2px solid var(--accent);
+      opacity: 1;
+    }
+
+    /* Game UI */
+    .game-ui {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .score-display {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .country-info {
+      background: rgba(0, 0, 0, 0.65);
+      padding: 10px 12px;
+      border-radius: 10px;
+      max-width: 330px;
+      display: none;
+    }
+    .country-info h3 {
+      margin: 0 0 6px;
+      color: var(--accent);
+    }
+    .country-info p {
+      margin: 4px 0;
+      font-size: 14px;
+    }
+    .country-flag {
+      width: 46px;
+      height: 30px;
+      margin-right: 8px;
+      vertical-align: middle;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .country-row {
+      display: flex;
+      align-items: center;
+    }
+
+    /* Notification - Made smaller and less intrusive */
+    .game-notification {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--notification-bg);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-align: right;
+      display: none;
+      z-index: 100;
+      max-width: 220px;
+      font-size: 13px;
+      border: 1px solid rgba(132, 204, 22, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .game-notification h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+    .game-notification p {
+      margin: 0;
+      line-height: 1.4;
+    }
+    .game-notification button {
+      margin-top: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      background: rgba(132, 204, 22, 0.2);
+    }
+
+    /* Challenge indicators */
+    .challenge-indicator {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .challenge-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+
+    /* Touch joystick for mobile */
+    .joypad {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+    .joyknob {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      touch-action: none;
+    }
+
+    /* Article */
+    .article-section {
+      margin-top: 14px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative;
+      z-index: 10;
+    }
+    .article-section h2 {
+      color: var(--accent);
+      margin-top: 0;
+      font-size: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+    }
+    .article-section h3 {
+      color: #d9f99d;
+      margin-top: 22px;
+      font-size: 22px;
+    }
+    .article-section p {
+      line-height: 1.6;
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+    .article-section ul {
+      padding-left: 20px;
+      margin-bottom: 18px;
+    }
+    .article-section li {
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .highlight-box {
+      background: rgba(132, 204, 22, 0.08);
+      border-left: 4px solid var(--accent);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 18px 0;
+    }
+    .game-tip {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 12px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    .game-tip span {
+      font-size: 22px;
+      margin-right: 12px;
+    }
+
+    /* Small screens */
+    @media (max-width: 640px) {
+      .country-info {
+        max-width: 86vw;
+      }
+      .nav-buttons a {
+        padding: 6px 10px;
+      }
+      .left-controls, .right-controls {
+        gap: 8px;
+      }
+      input[type="range"] {
+        width: 120px;
+      }
+      .joypad {
+        display: flex;
+      }
+      .game-notification {
+        max-width: 90vw;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><span class="lime">Random</span> Globe</h1>
+    <nav class="nav-buttons" aria-label="Main navigation">
+      <a href="index.html" id="homeBtn">Home</a>
+      <a href="quiz.html" id="quizBtn">Quiz</a>
+      <a href="country-details.html" id="exploreBtn">Explore</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <div id="game-container">
+        <div class="game-ui">
+          <div class="score-display" aria-live="polite">Score: <span id="score">0</span></div>
+          <div class="country-info" id="countryInfo" role="region" aria-label="Country information">
+            <div class="country-row">
+              <img id="countryFlag" class="country-flag" alt="Country flag" src="" />
+              <div>
+                <h3 id="countryName">Country name</h3>
+                <p><strong>Capital:</strong> <span id="countryCapital"></span></p>
+                <p><strong>Population:</strong> <span id="countryPopulation"></span></p>
+                <p><strong>Continent:</strong> <span id="countryContinent"></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-notification" id="notification" role="alert">
+          <h3 id="notificationTitle">New Country!</h3>
+          <p id="notificationText"></p>
+          <button id="closeNotification">Continue</button>
+        </div>
+
+        <!-- Challenge indicators -->
+        <div class="challenge-indicator" id="timedChallenge" style="top: 80px; right: 14px; display: none;">
+          <div class="challenge-pulse"></div>
+          <span>Timed Challenge Active!</span>
+        </div>
+
+        <div class="challenge-indicator" id="comboChallenge" style="top: 110px; right: 14px; display: none;">
+          <div class="challenge-pulse"></div>
+          <span>Combo: <span id="comboCount">0</span>x</span>
+        </div>
+
+        <!-- Touch joystick (auto shows on small screens) -->
+        <div class="joypad" id="joypad"><div class="joyknob" id="joyknob"></div></div>
+
+        <canvas id="stage" aria-label="Interactive globe for exploring world countries"></canvas>
+      </div>
+    </div>
+
+    <div class="card controls">
+      <div class="left-controls">
+        <span class="badge">LIVE</span>
+        <label>Segments <input id="segCount" type="range" min="20" max="140" value="90"></label>
+        <label>Follow <input id="follow" type="range" min="0.02" max="0.3" step="0.01" value="0.12"></label>
+        <label>Wobble <input id="wobble" type="range" min="0" max="2.5" step="0.05" value="1.2"></label>
+        <button id="reset">Reset</button>
+      </div>
+      <div class="right-controls">
+        <button id="modeTimed" class="mode-btn" title="Timed mode">⏱️ Timed</button>
+        <button id="modeTarget" class="mode-btn" title="Find target countries">🎯 Target</button>
+        <button id="modeStealth" class="mode-btn" title="Hard stealth mode">🕶️ Stealth</button>
+        <button id="modeMoving" class="mode-btn" title="Moving countries">🌀 Moving</button>
+        <button id="modeChallenge" class="mode-btn" title="Special challenges">🏆 Challenges</button>
+      </div>
+    </div>
+
+    <!-- UPDATED ARTICLE CONTENT - NOW VISIBLE -->
+    <article class="article-section">
+      <h2>Random Globe: Interactive Geography Game Features & Gameplay</h2>
+      <p><strong>Random Globe</strong> is an engaging browser game designed to make learning world geography fun and intuitive. Explore a dynamic virtual globe, discover countries, and learn essential facts like capitals, populations, and continents in a playful environment. This game is perfect for students, educators, and anyone looking to boost their geographical knowledge.</p>
+
+      <div class="highlight-box">
+        <h3>Core Gameplay Features:</h3>
+        <ul>
+          <li><strong>Dynamic Exploration:</strong> Navigate a simulated globe with a unique creature, guiding it to discover hidden countries.</li>
+          <li><strong>Instant Country Facts:</strong> Upon discovery, view a country's flag, capital, population, and continent, enhancing your learning experience.</li>
+          <li><strong>Score Tracking:</strong> Earn points for each new country discovered, encouraging continuous play and learning.</li>
+          <li><strong>New Challenges:</strong> Added special obstacles and timed challenges to test your geography knowledge under pressure.</li>
+        </ul>
+      </div>
+
+      <h3>Game Modes to Challenge You:</h3>
+      <ul>
+        <li><strong>Live (Default):</strong> Freely explore the globe at your own pace, focusing on discovery and learning without pressure.</li>
+        <li><strong>⏱️ Timed Mode:</strong> Race against the clock to discover as many countries as possible within a set time limit, testing your speed and knowledge.</li>
+        <li><strong>🎯 Target Mode:</strong> A specific list of countries will be given; your mission is to find them all to complete the challenge.</li>
+        <li><strong>🕶️ Stealth Mode:</strong> Experience a harder challenge where country outlines are less visible, requiring a keen eye and better geographical memory.</li>
+        <li><strong>🌀 Moving Mode:</strong> Countries are constantly shifting positions, adding an unpredictable and exciting layer to your exploration.</li>
+        <li><strong>🏆 Challenge Mode:</strong> New special mode with additional obstacles and timed challenges for experienced players.</li>
+      </ul>
+
+      <h3>Gamification & Engagement:</h3>
+      <p>To make the game even more enjoyable and rewarding, Random Globe incorporates elements to keep you engaged:</p>
+      <ul>
+        <li><strong>Discovery Points:</strong> Every country found adds to your score, with bonus points for certain game modes.</li>
+        <li><strong>Combo System:</strong> Discover multiple countries rapidly to earn extra points and feel the thrill of quick exploration.</li>
+        <li><strong>Dynamic Visuals:</strong> The creature's movement, combined with engaging country highlights, provides a visually satisfying experience.</li>
+        <li><strong>New Obstacles:</strong> Added special obstacles that require strategic navigation to reach certain countries.</li>
+      </ul>
+
+      <p>Random Globe is continuously evolving! We plan to add more features like quiz modes, leaderboards, and localized content to make it an even richer learning platform. Dive in and start your geographical adventure today!</p>
+    </article>
+  </main>
+
+  <script>
+    // ---------------------- CONFIG & DATA ----------------------
+    const countries = [
+      { name: "United States", code: "us", capital: "Washington, D.C.", population: "331,449,281", continent: "North America", color: "#3b82f6", x: 0.25, y: 0.4 },
+      { name: "Brazil", code: "br", capital: "Brasília", population: "212,559,417", continent: "South America", color: "#22c55e", x: 0.35, y: 0.6 },
+      { name: "France", code: "fr", capital: "Paris", population: "67,391,582", continent: "Europe", color: "#ef4444", x: 0.5, y: 0.35 },
+      { name: "Japan", code: "jp", capital: "Tokyo", population: "125,960,000", continent: "Asia", color: "#f59e0b", x: 0.8, y: 0.4 },
+      { name: "Egypt", code: "eg", capital: "Cairo", population: "102,334,404", continent: "Africa", color: "#84cc16", x: 0.55, y: 0.5 },
+      { name: "Australia", code: "au", capital: "Canberra", population: "25,499,884", continent: "Oceania", color: "#8b5cf6", x: 0.85, y: 0.7 },
+      { name: "Canada", code: "ca", capital: "Ottawa", population: "38,005,238", continent: "North America", color: "#dc2626", x: 0.22, y: 0.32 },
+      { name: "India", code: "in", capital: "New Delhi", population: "1,366,417,754", continent: "Asia", color: "#2563eb", x: 0.7, y: 0.5 },
+      { name: "South Africa", code: "za", capital: "Pretoria", population: "59,308,690", continent: "Africa", color: "#fbbf24", x: 0.53, y: 0.65 }
+    ];
+
+    const obstacles = [
+      { x: 0.60, y: 0.46, r: 60, color: 'rgba(200,40,40,0.08)', border: 'rgba(200,40,40,0.18)' },
+      { x: 0.40, y: 0.62, r: 48, color: 'rgba(200,40,40,0.08)', border: 'rgba(200,40,40,0.18)' },
+      { x: 0.75, y: 0.35, r: 35, color: 'rgba(100,100,220,0.08)', border: 'rgba(100,100,220,0.18)' },
+      { x: 0.30, y: 0.50, r: 42, color: 'rgba(220,180,40,0.08)', border: 'rgba(220,180,40,0.18)' }
+    ];
+
+    // ---------------------- CANVAS & RESPONSIVE ----------------------
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const DPR = Math.min(2, window.devicePixelRatio || 1);
+    const gameContainer = document.getElementById('game-container');
+
+    function resize(){
+      const r = gameContainer.getBoundingClientRect();
+      canvas.width = Math.floor(r.width * DPR);
+      canvas.height = Math.floor(r.height * DPR);
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+    }
+    new ResizeObserver(resize).observe(gameContainer);
+    resize();
+
+    // ---------------------- UI ELEMENTS ----------------------
+    const scoreEl = document.getElementById('score');
+    const infoBox = document.getElementById('countryInfo');
+    const flagEl = document.getElementById('countryFlag');
+    const nameEl = document.getElementById('countryName');
+    const capEl = document.getElementById('countryCapital');
+    const popEl = document.getElementById('countryPopulation');
+    const contEl = document.getElementById('countryContinent');
+    const notif = document.getElementById('notification');
+    const notifTitle = document.getElementById('notificationTitle');
+    const notifText = document.getElementById('notificationText');
+    const closeNotification = document.getElementById('closeNotification');
+    const timedChallengeIndicator = document.getElementById('timedChallenge');
+    const comboChallengeIndicator = document.getElementById('comboChallenge');
+    const comboCountEl = document.getElementById('comboCount');
+
+    const segCount = document.getElementById('segCount');
+    const follow = document.getElementById('follow');
+    const wobble = document.getElementById('wobble');
+    const resetBtn = document.getElementById('reset');
+
+    const modeTimed = document.getElementById('modeTimed');
+    const modeTarget = document.getElementById('modeTarget');
+    const modeStealth = document.getElementById('modeStealth');
+    const modeMoving = document.getElementById('modeMoving');
+    const modeChallenge = document.getElementById('modeChallenge');
+
+    // ---------------------- MENU BUTTONS ----------------------
+    const homeBtn = document.getElementById('homeBtn');
+    const quizBtn = document.getElementById('quizBtn');
+    const exploreBtn = document.getElementById('exploreBtn');
+
+    // Add functionality to menu buttons
+    homeBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.location.href = 'index.html';
+    });
+
+    quizBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.location.href = 'quiz.html';
+    });
+
+    exploreBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.location.href = 'country-details.html';
+    });
+
+    // ---------------------- GAME STATE ----------------------
+    let score = 0;
+    let discovered = new Set();
+    let currentCountry = null;
+    const params = { segments: 90, spacing: 8, follow: 0.12, wobble: 1.2, damping: 0.85, jitter: 0.6 };
+
+    segCount.addEventListener('input', e=>{ params.segments = +e.target.value; createBody(); });
+    follow.addEventListener('input', e=> params.follow = +e.target.value);
+    wobble.addEventListener('input', e=> params.wobble = +e.target.value);
+    resetBtn.addEventListener('click', ()=>{ center(); createBody(true); resetProgress(); });
+    closeNotification.addEventListener('click', ()=>{ notif.style.display='none'; });
+
+    let mode = null;
+    let timer = null;
+    let timeLeft = 0;
+    let targets = [];
+    let remaining = 0;
+    let lastDiscoveryTime = 0;
+    let comboCount = 0;
+    let comboTimeout = null;
+
+    function setMode(newMode){
+      [modeTimed, modeTarget, modeStealth, modeMoving, modeChallenge].forEach(b=>b.classList.remove('active'));
+      mode = newMode;
+      if(!newMode){ return; }
+      ({ 
+        timed: modeTimed, 
+        target: modeTarget, 
+        stealth: modeStealth, 
+        moving: modeMoving,
+        challenge: modeChallenge
+      })[newMode].classList.add('active');
+      resetProgress();
+
+      if(newMode==='timed') startTimed(60);
+      if(newMode==='target') startTarget(5);
+      if(newMode==='challenge') startChallengeMode();
+    }
+
+    modeTimed.addEventListener('click', ()=> setMode('timed'));
+    modeTarget.addEventListener('click', ()=> setMode('target'));
+    modeStealth.addEventListener('click', ()=> setMode('stealth'));
+    modeMoving.addEventListener('click', ()=> setMode('moving'));
+    modeChallenge.addEventListener('click', ()=> setMode('challenge'));
+
+    function resetProgress(){
+      score=0;
+      discovered.clear();
+      scoreEl.textContent=score;
+      infoBox.style.display='none';
+      currentCountry=null;
+      stopTimer();
+      lastDiscoveryTime = 0;
+      comboCount = 0;
+      comboCountEl.textContent = '0';
+      comboChallengeIndicator.style.display = 'none';
+      timedChallengeIndicator.style.display = 'none';
+      
+      if(mode !== 'moving' && mode !== 'challenge'){
+          countries.forEach(c => {
+              delete c.vx;
+              delete c.vy;
+          });
+      }
+      notif.style.display='none';
+    }
+
+    function startTimed(sec){
+      timeLeft=sec;
+      notifTitle.textContent='Timed Mode';
+      notifText.textContent=`Find countries before time runs out!`;
+      notif.style.display='block';
+      timedChallengeIndicator.style.display = 'flex';
+      
+      if(timer){ clearInterval(timer); }
+      timer=setInterval(()=>{
+        timeLeft--;
+        if(timeLeft<0){
+          stopTimer();
+          notifTitle.textContent="Time's Up!";
+          notifText.textContent=`Your final score: ${score}`;
+          notif.style.display='block';
+          timedChallengeIndicator.style.display = 'none';
+        }
+      },1000);
+    }
+
+    function stopTimer(){
+      if(timer){
+        clearInterval(timer);
+        timer=null;
+      }
+    }
+
+    function startTarget(n){
+      const pool=[...countries];
+      const availableCountries = pool.filter(c => c.name && c.code && c.capital);
+      availableCountries.sort(()=>Math.random()-0.5);
+      targets = availableCountries.slice(0, Math.min(n, availableCountries.length)).map(c=>c.name);
+      remaining = targets.length;
+      if (targets.length === 0) {
+          notifTitle.textContent='Target Mode Error';
+          notifText.textContent='Not enough countries to create targets. Try again.';
+          notif.style.display='block';
+          return;
+      }
+      notifTitle.textContent='Target Mode';
+      notifText.textContent=`Find: ${targets.join(', ')}`;
+      notif.style.display='block';
+    }
+
+    function startChallengeMode() {
+      notifTitle.textContent='Challenge Mode';
+      notifText.textContent='Navigate obstacles and find countries quickly for bonus points!';
+      notif.style.display='block';
+      
+      // Make countries move in challenge mode
+      countries.forEach(c => {
+        c.vx = (Math.random() - 0.5) * 0.002;
+        c.vy = (Math.random() - 0.5) * 0.002;
+      });
+    }
+
+    function updateChallengeMode() {
+      if (mode === 'challenge' || mode === 'moving') {
+        countries.forEach(c => {
+          if (c.vx && c.vy) {
+            c.x += c.vx;
+            c.y += c.vy;
+            
+            // Bounce off edges
+            if (c.x < 0.1 || c.x > 0.9) c.vx *= -1;
+            if (c.y < 0.1 || c.y > 0.9) c.vy *= -1;
+          }
+        });
+      }
+    }
+
+    // ---------------------- INPUT (POINTER/TOUCH) ----------------------
+    const pointer = { x: 0, y: 0 };
+    function center(){ 
+      pointer.x = canvas.width / (2 * DPR); 
+      pointer.y = canvas.height / (2 * DPR); 
+    }
+    center();
+
+    function pointerFromEvent(e){
+      const rect = canvas.getBoundingClientRect();
+      if(e.touches && e.touches[0]){
+        return { 
+          x: (e.touches[0].clientX - rect.left) * (canvas.width / rect.width) / DPR, 
+          y: (e.touches[0].clientY - rect.top) * (canvas.height / rect.height) / DPR 
+        };
+      }
+      return { 
+        x: (e.clientX - rect.left) * (canvas.width / rect.width) / DPR, 
+        y: (e.clientY - rect.top) * (canvas.height / rect.height) / DPR 
+      };
+    }
+
+    canvas.addEventListener('pointerdown', e=>{ 
+      const p = pointerFromEvent(e); 
+      pointer.x = p.x; 
+      pointer.y = p.y; 
+    });
+    
+    canvas.addEventListener('pointermove', e=>{ 
+      const p = pointerFromEvent(e); 
+      pointer.x = p.x; 
+      pointer.y = p.y; 
+    });
+    
+    canvas.addEventListener('dblclick', center);
+
+    const joypad = document.getElementById('joypad');
+    const joyknob = document.getElementById('joyknob');
+    
+    if(matchMedia('(max-width: 640px)').matches){
+        joypad.style.display='flex';
+    } else {
+        joypad.style.display='none';
+    }
+    
+    let joyActive=false, joyCenter={x:0,y:0};
+    joypad.addEventListener('pointerdown', e=>{
+      joyActive=true;
+      const r=joypad.getBoundingClientRect();
+      joyCenter={x:r.left+r.width/2, y:r.top+r.height/2};
+      moveJoy(e);
+      joypad.setPointerCapture(e.pointerId);
+    });
+    
+    window.addEventListener('pointermove', e=>{ if(joyActive) moveJoy(e); });
+    window.addEventListener('pointerup', ()=>{
+      if(joyActive){
+        joyActive=false;
+        joyknob.style.transform='translate(0,0)';
+        center();
+      }
+    });
+    
+    function moveJoy(e){
+      const dx=e.clientX-joyCenter.x, dy=e.clientY-joyCenter.y;
+      const max=42;
+      const dist = Math.hypot(dx, dy);
+      const angle = Math.atan2(dy, dx);
+
+      let cx = dx, cy = dy;
+      if (dist > max) {
+          cx = Math.cos(angle) * max;
+          cy = Math.sin(angle) * max;
+      }
+      joyknob.style.transform=`translate(${cx}px,${cy}px)`;
+
+      const rect=canvas.getBoundingClientRect();
+      const sensitivity = 2.5;
+      pointer.x = (rect.left+rect.width/2 + cx * sensitivity - rect.left) * (canvas.width / rect.width) / DPR;
+      pointer.y = (rect.top+rect.height/2 + cy * sensitivity - rect.top) * (canvas.height / rect.height) / DPR;
+    }
+
+    // ---------------------- PHYSICS & DRAW ----------------------
+    let body=[];
+    let headVel={x:0,y:0};
+    function createBody(){
+      body.length=0;
+      const cx=canvas.width/(2*DPR);
+      const cy=canvas.height/(2*DPR);
+      for(let i=0;i<params.segments;i++){
+        body.push({x:cx - i*params.spacing, y:cy, a:0});
+      }
+      headVel={x:0,y:0};
+    }
+    createBody();
+
+    function lerp(a,b,t){ return a + (b-a)*t; }
+
+    function screenPos(obj){ 
+      return { 
+        x: obj.x * (canvas.width/DPR), 
+        y: obj.y * (canvas.height/DPR) 
+      }; 
+    }
+
+    function avoidanceVector(x,y){
+      let ax=0, ay=0;
+      for(const ob of obstacles){
+        const s=screenPos(ob);
+        const dx=x-s.x, dy=y-s.y;
+        const d=Math.hypot(dx,dy);
+        const min=ob.r+28;
+        if(d>0 && d<min){
+          const k=(min-d)/min;
+          ax += (dx/d)*k*8;
+          ay += (dy/d)*k*8;
+        }
+      }
+      return {ax,ay};
+    }
+
+    function drawObstacles(){
+      for(const ob of obstacles){
+        const s=screenPos(ob);
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,ob.r,0,Math.PI*2);
+        ctx.fillStyle=ob.color;
+        ctx.fill();
+        ctx.strokeStyle=ob.border;
+        ctx.lineWidth=2;
+        ctx.stroke();
+        
+        // Add obstacle text in challenge mode
+        if (mode === 'challenge') {
+          ctx.fillStyle='rgba(255,255,255,0.7)';
+          ctx.font='10px Arial';
+          ctx.textAlign='center';
+          ctx.fillText('Avoid', s.x, s.y+4);
+        }
+      }
+    }
+
+    function drawCountries(){
+      for(const c of countries){
+        const pos=screenPos(c);
+        const r=(mode==='stealth')?26:40;
+        const found=discovered.has(c.name);
+
+        ctx.beginPath();
+        ctx.arc(pos.x,pos.y,r,0,Math.PI*2);
+        ctx.fillStyle=found ? c.color+'80' : 'rgba(100,100,100,0.2)';
+        ctx.fill();
+        ctx.strokeStyle=found ? c.color : 'rgba(100,100,100,0.5)';
+        ctx.lineWidth=2;
+        ctx.stroke();
+
+        if(found || mode === 'target'){
+          ctx.fillStyle='white';
+          ctx.font='12px Arial';
+          ctx.textAlign='center';
+          ctx.fillText(c.name,pos.x,pos.y+55);
+        }
+      }
+    }
+
+    function draw(){
+      ctx.fillStyle='rgba(0,0,0,0.25)';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      drawObstacles();
+      drawCountries();
+
+      const head=body[0];
+      const toX=pointer.x-head.x, toY=pointer.y-head.y;
+      const avoid=avoidanceVector(head.x,head.y);
+      headVel.x=headVel.x*params.damping + toX*params.follow + avoid.ax;
+      headVel.y=headVel.y*params.damping + toY*params.follow + avoid.ay;
+      head.x+=headVel.x; head.y+=headVel.y;
+
+      for(let i=1;i<body.length;i++){
+        const prev=body[i-1], p=body[i];
+        const tx=prev.x-Math.cos(prev.a)*params.spacing;
+        const ty=prev.y-Math.sin(prev.a)*params.spacing;
+        p.x=lerp(p.x,tx,0.25); p.y=lerp(p.y,ty,0.25);
+        const dx=prev.x-p.x, dy=prev.y-p.y;
+        p.a=Math.atan2(dy,dx);
+      }
+
+      ctx.lineWidth=1.6; 
+      ctx.strokeStyle='rgba(220,220,220,0.9)'; 
+      ctx.fillStyle='rgba(220,220,220,0.8)';
+
+      for(let i=0;i<body.length;i++){
+        const p=body[i];
+        const r=Math.max(1.2,5-i*0.035);
+        ctx.beginPath(); 
+        ctx.arc(p.x,p.y,r,0,Math.PI*2); 
+        ctx.stroke();
+      }
+
+      const headDir=Math.atan2(headVel.y,headVel.x);
+      ctx.beginPath(); 
+      ctx.arc(head.x,head.y,10,0,Math.PI*2); 
+      ctx.stroke();
+      
+      const eyeOff=6;
+      ctx.beginPath(); 
+      ctx.arc(head.x+Math.cos(headDir+Math.PI/2)*eyeOff,head.y+Math.sin(headDir+Math.PI/2)*eyeOff,1.8,0,Math.PI*2); 
+      ctx.fill();
+      
+      ctx.beginPath(); 
+      ctx.arc(head.x+Math.cos(headDir-Math.PI/2)*eyeOff,head.y+Math.sin(headDir-Math.PI/2)*eyeOff,1.8,0,Math.PI*2); 
+      ctx.fill();
+
+      const t=performance.now()/400;
+      for(let i=3;i<body.length-3;i+=6){
+        const p=body[i];
+        const normalA=p.a+Math.PI/2;
+        const len=12+Math.sin(t+i*0.3)*6*params.wobble;
+        const fx=Math.cos(normalA)*len, fy=Math.sin(normalA)*len;
+
+        ctx.beginPath(); 
+        ctx.moveTo(p.x,p.y); 
+        ctx.lineTo(p.x+fx,p.y+fy); 
+        ctx.stroke();
+        
+        ctx.beginPath(); 
+        ctx.arc(p.x+fx,p.y+fy,2,0,Math.PI*2); 
+        ctx.stroke();
+
+        ctx.beginPath(); 
+        ctx.moveTo(p.x,p.y); 
+        ctx.lineTo(p.x-fx,p.y-fy); 
+        ctx.stroke();
+        
+        ctx.beginPath(); 
+        ctx.arc(p.x-fx,p.y-fy,2,0,Math.PI*2); 
+        ctx.stroke();
+      }
+
+      updateChallengeMode();
+      checkCountryDiscovery();
+      requestAnimationFrame(draw);
+    }
+
+    function checkCountryDiscovery(){
+      const head=body[0];
+      for(const c of countries){
+        const pos=screenPos(c);
+        const r=(mode==='stealth')?26:40;
+        const d=Math.hypot(head.x-pos.x,head.y-pos.y);
+        if(d<r && !discovered.has(c.name)){
+          discovered.add(c.name);
+          
+          // Calculate score with combo bonus
+          const now = Date.now();
+          const timeDiff = now - lastDiscoveryTime;
+          let points = 100;
+          
+          if (timeDiff < 5000) { // 5 second combo window
+            comboCount++;
+            points += comboCount * 25;
+            comboCountEl.textContent = comboCount;
+            comboChallengeIndicator.style.display = 'flex';
+            
+            // Reset combo timeout
+            if (comboTimeout) clearTimeout(comboTimeout);
+            comboTimeout = setTimeout(() => {
+              comboCount = 0;
+              comboChallengeIndicator.style.display = 'none';
+            }, 5000);
+          } else {
+            comboCount = 1;
+            comboCountEl.textContent = '1';
+            comboChallengeIndicator.style.display = 'flex';
+          }
+          
+          score += points;
+          lastDiscoveryTime = now;
+          
+          scoreEl.textContent=score;
+          flagEl.src=`https://flagcdn.com/w80/${c.code}.png`;
+          flagEl.alt=`Flag of ${c.name}`;
+          nameEl.textContent=c.name;
+          capEl.textContent=c.capital;
+          popEl.textContent=c.population;
+          contEl.textContent=c.continent;
+          infoBox.style.display='block';
+          currentCountry=c;
+
+          notifTitle.textContent='Country Discovered!';
+          notifText.textContent=`+${points} points for ${c.name}`;
+          notif.style.display='block';
+
+          setTimeout(()=>{ 
+            if (notif.style.display !== 'none') {
+              notif.style.display='none'; 
+            }
+          }, 2000);
+        }
+      }
+    }
+
+    draw();
+  </script>
+</body> 
+</html>

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+
+<!-- ============ PRIMARY SEO & SEARCH ENGINE META TAGS ================ -->
+<title>Random Country Generator - Explore Country Details with Random Globe</title>
+<meta name="description" content="Discover detailed information about any country with our random country generator. Explore maps, flags, capitals, population data, and travel information for every nation." />
+<meta name="keywords" content="random country generator, country details, world facts, geography information, country maps, flags, capitals, population data, travel planning" />
+<link rel="canonical" href="https://www.yoursite.com/country-details.html" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"/>
+<meta name="author" content="Random Globe Team" />
+<meta name="theme-color" content="#0275d8" />
+
+<!-- ============ SOCIAL MEDIA SHARING (OPEN GRAPH & TWITTER) ========== -->
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Random Country Generator - Explore Country Details with Random Globe" />
+<meta property="og:description" content="Discover detailed information about any country with our random country generator. Explore maps, flags, capitals, and travel information." />
+<meta property="og:url" content="https://www.yoursite.com/country-details.html" />
+<meta property="og:site_name" content="Random Globe" />
+<meta property="og:image" content="https://www.yoursite.com/assets/og/random-globe-social-preview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Random Globe Country Generator showing detailed country information" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Random Country Generator - Explore Country Details with Random Globe" />
+<meta name="twitter:description" content="Discover detailed information about any country with our random country generator. Explore maps, flags, capitals, and travel information." />
+<meta name="twitter:image" content="https://www.yoursite.com/assets/og/random-globe-social-preview.jpg" />
+<meta name="twitter:image:alt" content="Random Globe Country Generator showing detailed country information" />
+
+<!-- ============ SCHEMA.ORG STRUCTURED DATA (FOR GOOGLE) ============== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Random Globe Country Generator",
+  "url": "https://www.yoursite.com/",
+  "description": "Generate random countries and explore detailed information about each nation including maps, flags, and cultural facts.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web Browser",
+  "permissions": "browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Random Globe Team"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is a random country generated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When you click the 'Generate Again' button or load the page, our system randomly selects a country from a comprehensive global database, ensuring a new discovery every time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What information can I find for each country?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For each country, you can find its official flag, capital city, population, area, region, languages, currency, and an interactive map showing its location. We also provide travel tips, estimated budgets, and sample itineraries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I search for a specific country or filter by continent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Click the menu icon (☰) in the navigation bar to open the search bar and find a specific country by name. You can also use the dropdown filter to generate random countries from a specific region like Asia, Europe, or Africa."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Preload critical resources -->
+<link rel="preconnect" href="https://restcountries.com" crossorigin>
+<link rel="preconnect" href="https://maps.google.com" crossorigin>
+<link rel="preload" href="https://img.icons8.com/color/48/000000/globe--v1.png" as="image">
+
+<style>
+  :root {
+    --blue: #0275d8;
+    --red: #e74c3c;
+    --green: #10b981;
+    --gray: #f4f4f4;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06);
+    --label-color: #1e40af;
+  }
+  body {
+    background: var(--gray); font-family: 'Segoe UI', 'Roboto', Arial, sans-serif; color: #111;
+    margin: 0; padding: 0; min-height: 100vh; display: flex; flex-direction: column;
+  }
+  body.dark-mode { background: #111822; color: #e7e6eb; }
+  
+  /* Navbar */
+  .navbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 3vw; background: #fff; box-shadow: var(--shadow); position: relative; }
+  body.dark-mode .navbar { background: #181d24; }
+  .logo { display: flex; align-items: center; font-size: 2.2rem; font-weight: bold; text-decoration: none; }
+  .globe-icon { width: 28px; height: 27px; margin-left: 8px; }
+  .btn {
+    border: none; outline: none; border-radius: 24px; padding: 9px 18px; font-size: 1rem;
+    font-weight: 500; cursor: pointer; box-shadow: 0 1px 3px #0001; transition: all 0.25s;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn.red { background: var(--red); color: #fff; }
+  .btn.green { background: var(--green); color: #fff; }
+  .btn.black { background: #000; color: #fff; }
+  .btn.blue { background: var(--blue); color: #fff; }
+  .btn:hover { transform: scale(1.05); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-links { display: flex; gap: 10px; }
+  .hamburger { background: none; border: none; font-size: 2em; cursor: pointer; color: inherit; }
+  .dropdown-menu {
+    display: none; position: absolute; top: 100%; right: 0; margin-top: 8px;
+    background: #fff; box-shadow: var(--shadow); border-radius: 10px; padding: 18px 14px;
+    z-index: 21; min-width: 280px; flex-direction: column; gap: 12px;
+  }
+  body.dark-mode .dropdown-menu { background: #263145; }
+  .dropdown-menu.open { display: flex; }
+  .search-container { width:100%; display:flex; gap:7px; }
+  .search-input { flex:1; padding:8px 12px; border-radius:9px; border:1px solid #ccc; font-size:1rem; }
+  body.dark-mode .search-input { background: #1e2b44; color: #ddeeff; border-color: #446ab3; }
+  .search-btn { background: var(--green); color: #fff; border: none; border-radius: 7px; padding: 8px 18px; font-weight:700; cursor: pointer; }
+  .filter-container { width: 100%; display: flex; flex-direction: column; gap: 5px; }
+  .filter-container label { font-size: 0.9rem; font-weight: 500; text-align: left; color: #555; }
+  body.dark-mode .filter-container label { color: #aaccff; }
+  .region-filter-select { width: 100%; padding: 10px; border-radius: 9px; border: 1px solid #ccc; font-size: 1rem; cursor: pointer; }
+  body.dark-mode .region-filter-select { background: #1e2b44; color: #ddeeff; border-color: #446ab3; }
+  
+  /* Main Content */
+  .main-container { display: flex; flex-direction: column; align-items: center; gap: 24px; margin-top: 20px; max-width: 1200px; width: 100%; margin-left: auto; margin-right: auto; padding: 0 15px; box-sizing: border-box; }
+  .page-header { text-align: center; margin-bottom: 10px; }
+  .page-header h1 { font-size: 2.8rem; color: var(--blue); margin: 0; }
+  .page-header .subtitle { font-size: 1.1rem; color: #555; margin-top: 5px; }
+  body.dark-mode .page-header h1 { color: #60a5fa; }
+  body.dark-mode .page-header .subtitle { color: #aaa; }
+  
+  .content-layout-wrapper { display: flex; flex-direction: column; width: 100%; gap: 24px; }
+  .country-content-wrapper { display: flex; flex-direction: column; flex: 2; }
+  .country-name { font-size: 3.3rem; font-weight: bold; margin-bottom: 18px; color: var(--blue); }
+  .country-flag { width: 100%; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 24px #0003; }
+  .country-details {
+    font-size: 1.25rem; background: #fff; border-radius: 14px; box-shadow: 0 4px 14px #0001;
+    padding: 25px 35px; margin-bottom: 14px; line-height: 2.2; box-sizing: border-box; width: 100%;
+  }
+  .country-details b { color: var(--label-color); font-weight: 700; }
+  .country-map { width: 100%; height: 400px; border-radius: 16px; box-shadow: 0 4px 28px rgba(0,0,0,0.25); border: none; margin-bottom: 20px; }
+  .btns-container { display: flex; gap: 16px; margin-bottom: 30px; flex-wrap: wrap; }
+  .btn.large { font-size: 1.5rem; padding: 18px 40px; }
+  
+  /* Additional Content Styles */
+  .additional-content { display: flex; flex-direction: column; gap: 20px; width: 100%; margin-top: 20px; }
+  .content-article { background: #ffffff; padding: 20px 25px; border-radius: 12px; box-shadow: var(--shadow); }
+  .content-article h2 { font-size: 1.5rem; color: var(--blue); margin-top: 0; margin-bottom: 10px; }
+  .content-article p, .content-article ul { font-size: 1.1rem; line-height: 1.7; margin: 0; }
+  .content-article ul { list-style-position: inside; padding-left: 5px; }
+  
+  /* Sidebar */
+  .sidebar-about { display: flex; flex-direction: column; flex: 1; gap: 14px; }
+  .about-part { padding: 16px 20px; border-radius: 12px; font-size: 1.1rem; line-height: 1.6; }
+  .about-part h3 { margin-top: 0; margin-bottom: 8px; font-size: 1.3rem; }
+  .about-country { background-color: #e3f2fd; }
+  .about-weather { background-color: #fff3e0; }
+  .about-places { background-color: #e8f5e9; }
+
+  /* Dark Mode */
+  body.dark-mode .country-name { color: #60a5fa; }
+  body.dark-mode .country-details { background: #1e293b; color: #cbd5e1; }
+  body.dark-mode .country-details b { color: #93c5fd; }
+  body.dark-mode .content-article { background: #1e293b; }
+  body.dark-mode .content-article h2 { color: #60a5fa; }
+  body.dark-mode .about-part { color: #cbd5e1; }
+  body.dark-mode .about-part h3 { color: #c4b5fd; }
+  body.dark-mode .about-country { background-color: #1e293b; }
+  body.dark-mode .about-weather { background-color: #3f2d1d; }
+  body.dark-mode .about-places { background-color: #15322b; }
+  
+  /* Footer */
+  footer { background: #292f40; color: #fff; padding: 30px 0 40px 0; text-align: center; margin-top: 30px; }
+  .footer-btn-row { display: flex; justify-content: center; gap: 18px; margin-bottom: 18px; flex-wrap: wrap; }
+  .footer-btn { padding: 8px 16px; font-size: 0.9rem; border-radius: 12px; text-decoration: none; color: #fff; box-shadow: 0 2px 8px #0000004a; transition: transform 0.25s; }
+  .footer-btn.terms { background: linear-gradient(90deg,#06b6d4,#16e4ba); }
+  .footer-btn.privacy { background: linear-gradient(90deg,#10b981,#16e4ba); }
+  .footer-btn.contact { background: linear-gradient(90deg,#ec8c69,#ed6ea0); }
+  .footer-note { color: #ccc; font-size: 0.85rem; }
+  
+  /* Responsive Media Queries */
+  @media (min-width: 901px) {
+    .content-layout-wrapper { flex-direction: row; align-items: flex-start; }
+    .sidebar-about { padding-top: 100px; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .dropdown-menu .nav-links-mobile { display: flex; flex-direction: column; width: 100%; gap: 10px; }
+    .logo { font-size: 1.8rem; }
+    .country-name { font-size: 2.5rem; }
+    .page-header h1 { font-size: 2.2rem; }
+  }
+  
+  /* Performance optimizations */
+  img { 
+    max-width: 100%;
+    height: auto;
+  }
+  .loading { 
+    opacity: 0;
+    transition: opacity 0.3s ease-in;
+  }
+  .loaded { 
+    opacity: 1;
+  }
+</style>
+</head>
+<body class="dark-mode">
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <span style="color:#06b6d4">Random</span>
+    <span style="background: linear-gradient(90deg,#ff4e50,#ffdb3a,#00e3ae,#53a0fd,#ed6ea0,#ec8c69); -webkit-background-clip: text; color: transparent; margin-left: 6px;">
+      Globe
+    </span>
+    <img src="https://img.icons8.com/color/48/000000/globe--v1.png" class="globe-icon" alt="Random Globe Logo - World Icon" width="28" height="27" loading="lazy"/>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links">
+        <a href="index.html" class="btn red">Home</a>
+        <a href="quiz.html" class="btn green">Quiz</a>
+        <a href="compare.html" class="btn blue">Compare</a>
+        <a href="blog.html" class="btn black">Blog</a>
+    </div>
+    <button id="darkModeBtn" class="btn black">Light Mode</button>
+    <button class="hamburger" id="hamburgerBtn" aria-expanded="false" aria-controls="dropdownMenu">☰</button>
+    <div class="dropdown-menu" id="dropdownMenu" role="menu" aria-hidden="true">
+        <div class="nav-links-mobile">
+            <a href="index.html" class="btn red" style="width: 100%;">Home</a>
+            <a href="quiz.html" class="btn green" style="width: 100%;">Quiz</a>
+            <a href="compare.html" class="btn blue" style="width: 100%;">Compare</a>
+            <a href="blog.html" class="btn black" style="width: 100%;">Blog</a>
+        </div>
+        <hr style="width:100%; border-color: #ffffff22; margin: 8px 0;">
+        <div class="search-container">
+            <input type="text" placeholder="Enter country name..." class="search-input" id="searchInput"/>
+            <button class="search-btn" id="searchBtn">Search</button>
+        </div>
+        <div class="filter-container">
+            <label for="regionFilter">Filter by Region:</label>
+            <select id="regionFilter" class="region-filter-select">
+                <option value="all">All Regions</option>
+                <option value="Africa">Africa</option>
+                <option value="Americas">Americas</option>
+                <option value="Asia">Asia</option>
+                <option value="Europe">Europe</option>
+                <option value="Oceania">Oceania</option>
+            </select>
+        </div>
+    </div>
+  </div>
+</nav>
+
+<main class="main-container">
+    <header class="page-header">
+        <h1>Random Country Generator</h1>
+        <p class="subtitle">by <strong>Random Globe</strong> - Discover the world one country at a time</p>
+    </header>
+
+    <div class="content-layout-wrapper">
+        <div class="country-content-wrapper">
+            <h2 class="country-name" id="countryName" aria-live="polite">Loading Country...</h2>
+            <img class="country-flag" id="countryFlag" alt="Country Flag" src="" width="800" height="400" loading="lazy" />
+            <div class="country-details" id="countryDetails" aria-live="polite"></div>
+            <div id="mapContainer">
+              <iframe class="country-map" id="countryMap" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Interactive Map of the Country" width="800" height="400"></iframe>
+              <div id="mapFallback" style="display: none; text-align: center; padding: 20px; background: #f8f9fa; border-radius: 16px;">
+                <p>⚠️ Map could not be loaded. Please check your internet connection or try again later.</p>
+                <button onclick="location.reload()" class="btn blue" style="margin-top: 10px;">Reload Map</button>
+              </div>
+            </div>
+            <div class="btns-container">
+                <button id="generateBtn" class="btn large green">Generate Again</button>
+                <a href="index.html" class="btn large red">Home</a>
+                <a href="compare.html" class="btn large blue">Compare Countries</a>
+            </div>
+
+            <!-- ========= ADDITIONAL CONTENT SECTION ========= -->
+            <div class="additional-content">
+                <div class="content-article">
+                    <h2 id="tourPlanTitle">Sample 5-Day Tour Plan</h2>
+                    <div id="tourPlanText"></div>
+                </div>
+                <div class="content-article">
+                    <h2 id="budgetTitle">Estimated Travel Budget</h2>
+                    <div id="budgetText"></div>
+                </div>
+                <div class="content-article">
+                    <h2 id="tipsTitle">Travel Tips & Etiquette</h2>
+                    <p id="tipsText"></p>
+                </div>
+            </div>
+            <!-- ================================================ -->
+        </div>
+        
+        <aside class="sidebar-about" aria-label="About country related information">
+            <div class="about-part about-country">
+                <h3>About the Country</h3>
+                <p id="aboutCountryText">Loading country information...</p>
+            </div>
+            <div class="about-part about-weather">
+                <h3>Weather</h3>
+                <p id="aboutWeatherText">Loading weather details...</p>
+            </div>
+             <div class="about-part about-places">
+                <h3>Best Places to Visit</h3>
+                <p id="aboutPlacesText">Loading travel recommendations...</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer>
+  <div class="footer-btn-row">
+    <a href="terms.html" class="footer-btn terms">Terms & Conditions</a>
+    <a href="privacy.html" class="footer-btn privacy">Privacy Policy</a>
+    <a href="contact.html" class="footer-btn contact">Contact</a>
+    <a href="about_us.html" class="footer-btn contact">About Us</a>
+    <a href="blog.html" class="footer-btn terms">Blog</a>
+  </div>
+  <div class="footer-note">
+    © 2025 Random Globe | Made with ❤ for geography lovers | <a href="index.html" style="color: #ccc;">Explore more countries</a>
+  </div>
+</footer>
+
+<script>
+  // --- UI Control Script ---
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const dropdownMenu = document.getElementById('dropdownMenu');
+  const navLinksDesktop = document.querySelector('.nav-links');
+  const darkModeBtn = document.getElementById('darkModeBtn');
+  const countryMap = document.getElementById('countryMap');
+  const mapFallback = document.getElementById('mapFallback');
+
+  // Dark Mode Persistence
+  const setupDarkMode = () => {
+    const applyTheme = (isDark) => {
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+        darkModeBtn.textContent = 'Light Mode';
+        darkModeBtn.setAttribute('aria-pressed', 'true');
+      } else {
+        document.body.classList.remove('dark-mode');
+        darkModeBtn.textContent = 'Dark Mode';
+        darkModeBtn.setAttribute('aria-pressed', 'false');
+      }
+    };
+
+    const savedTheme = localStorage.getItem('theme');
+    const isDark = savedTheme ? savedTheme === 'dark' : document.body.classList.contains('dark-mode');
+    applyTheme(isDark);
+
+    darkModeBtn.addEventListener('click', () => {
+      const currentlyDark = document.body.classList.contains('dark-mode');
+      applyTheme(!currentlyDark);
+      localStorage.setItem('theme', !currentlyDark ? 'dark' : 'light');
+    });
+  };
+
+  // Menu functionality
+  hamburgerBtn.onclick = e => {
+    const isOpen = dropdownMenu.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    e.stopPropagation();
+  };
+  
+  // Escape key to close menu
+  hamburgerBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      dropdownMenu.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      hamburgerBtn.focus();
+    }
+  });
+
+  // Keyboard accessibility for hamburger menu
+  hamburgerBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      hamburgerBtn.click();
+    }
+  });
+  
+  window.addEventListener('click', e => {
+    if (dropdownMenu.classList.contains('open') && !dropdownMenu.contains(e.target) && e.target !== hamburgerBtn) {
+      dropdownMenu.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', false);
+    }
+  });
+
+  function handleNavLayout() {
+      const isMobile = window.innerWidth <= 768;
+      document.querySelector('.nav-links-mobile').style.display = isMobile ? 'flex' : 'none';
+      navLinksDesktop.style.display = isMobile ? 'none' : 'flex';
+  }
+  window.addEventListener('resize', handleNavLayout);
+  handleNavLayout();
+
+  // Map error handling
+  countryMap.addEventListener('error', () => {
+    countryMap.style.display = 'none';
+    mapFallback.style.display = 'block';
+  });
+
+  // --- Main Logic Script ---
+  const countryNameEl = document.getElementById('countryName');
+  const countryFlag = document.getElementById('countryFlag');
+  const countryDetails = document.getElementById('countryDetails');
+  const aboutCountryText = document.getElementById('aboutCountryText');
+  const aboutWeatherText = document.getElementById('aboutWeatherText');
+  const aboutPlacesText = document.getElementById('aboutPlacesText');
+  const generateBtn = document.getElementById('generateBtn');
+  const searchBtn = document.getElementById('searchBtn');
+  const searchInput = document.getElementById('searchInput');
+  const regionFilter = document.getElementById('regionFilter');
+  // New element IDs for additional content
+  const tourPlanTitle = document.getElementById('tourPlanTitle');
+  const tourPlanText = document.getElementById('tourPlanText');
+  const budgetTitle = document.getElementById('budgetTitle');
+  const budgetText = document.getElementById('budgetText');
+  const tipsTitle = document.getElementById('tipsTitle');
+  const tipsText = document.getElementById('tipsText');
+  let countriesData = [];
+
+  const mapUrl = (lat, lng) => lat && lng ? `https://maps.google.com/maps?q=${lat},${lng}&z=6&output=embed` : '';
+
+  // Update page metadata for SEO
+  function updatePageMetadata(country) {
+    document.title = `${country.name.common} - Explore Details | Random Globe`;
+
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute(
+        "content",
+        `Explore detailed information about ${country.name.common}, including its map, flag, capital, population, area, and travel insights.`
+      );
+    }
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", `${country.name.common} - Random Globe`);
+
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) ogDescription.setAttribute("content", `Learn about ${country.name.common}, including its geography, culture, and key statistics.`);
+  }
+
+  async function loadCountries() {
+    if (countriesData.length > 0) return;
+    try {
+      const res = await fetch('https://restcountries.com/v3.1/all');
+      if (!res.ok) throw new Error('API request failed');
+      countriesData = await res.json();
+    } catch (e) {
+      console.warn("API fetch failed. Using local fallback data.", e.message);
+      countriesData = getFallbackCountries();
+    }
+    countriesData = countriesData.filter(c => c.name?.common && (c.flags?.svg || c.flags?.png) && c.latlng?.length === 2 && c.region);
+  }
+
+  function getDetails(country) {
+    const density = (country.population && country.area) ? (country.population / country.area).toFixed(2) : 'N/A';
+    const currency = country.currencies ? Object.values(country.currencies).map(c => `${c.name} (${c.symbol || ''})`).join(", ") : 'N/A';
+    const language = country.languages ? Object.values(country.languages).join(", ") : 'N/A';
+    const callingCode = country.idd?.root && country.idd?.suffixes?.[0] ? `${country.idd.root}${country.idd.suffixes[0]}` : 'N/A';
+    return `<b>Region:</b> ${country.region || 'N/A'}<br><b>Subregion:</b> ${country.subregion || 'N/A'}<br><b>Capital:</b> ${country.capital?.[0] || "N/A"}<br><b>Population:</b> ${country.population?.toLocaleString() || "N/A"}<br><b>Area:</b> ${country.area?.toLocaleString() || "N/A"} km²<br><b>Density:</b> ${density} /km²<br><b>Language(s):</b> ${language}<br><b>Currency:</b> ${currency}<br><b>Calling Code:</b> ${callingCode}<br><b>Timezone:</b> ${country.timezones?.[0] || 'N/A'}`;
+  }
+
+  function generateAboutSections(country) {
+      const cName = country.name.common;
+      const capital = country.capital?.[0] || 'its largest city';
+      aboutCountryText.textContent = `${cName} is a country in ${country.subregion || country.region}. With its capital in ${capital}, it has a population of over ${Math.round(country.population / 1000000)} million people.`;
+      aboutWeatherText.textContent = `The climate in ${cName} is diverse, often influenced by its geography. Visitors can generally expect seasonal variations typical for the ${country.region} region.`;
+      aboutPlacesText.textContent = `For travelers, ${cName} offers a wealth of attractions, from the bustling streets of ${capital} to its stunning natural landscapes and historical landmarks.`;
+  }
+
+  // ========= FUNCTION FOR ADDITIONAL CONTENT =========
+  function generateAdditionalContent(country) {
+    const cName = country.name.common;
+    const capital = country.capital?.[0] || 'the main city';
+    const currency = country.currencies ? Object.values(country.currencies)[0] : { name: 'local currency', symbol: '$' };
+
+    // Tour Plan
+    tourPlanTitle.textContent = `Sample 5-Day Tour Plan for ${cName}`;
+    tourPlanText.innerHTML = `
+      <ul>
+        <li><strong>Day 1:</strong> Arrive in ${capital} and explore the city center.</li>
+        <li><strong>Day 2:</strong> Visit historical landmarks and museums.</li>
+        <li><strong>Day 3:</strong> Enjoy local cuisine and markets.</li>
+        <li><strong>Day 4:</strong> Take a day trip to a nearby natural attraction.</li>
+        <li><strong>Day 5:</strong> Relax and depart.</li>
+      </ul>
+      <p>This is a sample itinerary. Be sure to research specific attractions in ${cName} for a personalized experience.</p>
+    `;
+
+    // Budget
+    budgetTitle.textContent = `Estimated Travel Budget in ${cName}`;
+    budgetText.innerHTML = `
+      <p>This is a general guide for a mid-range traveler. Prices can vary widely.</p>
+      <ul>
+        <li><strong>Accommodation:</strong> 30-80 ${currency.symbol} per night.</li>
+        <li><strong>Food:</strong> 20-50 ${currency.symbol} per day.</li>
+        <li><strong>Local Transport:</strong> 5-15 ${currency.symbol} per day.</li>
+        <li><strong>Activities:</strong> 15-60 ${currency.symbol} per day.</li>
+      </ul>
+      <p><strong>Total Estimated Cost per day:</strong> 70-205 ${currency.symbol} (${currency.name}).</p>
+    `;
+    
+    // Tips
+    tipsTitle.textContent = `Travel Tips for Visiting ${cName}`;
+    tipsText.innerHTML = `
+      When visiting ${cName}, it's always a good idea to learn a few basic phrases in the local language, such as 'Hello' and 'Thank you'. Respect local customs and traditions, especially when visiting religious sites. Always be aware of your surroundings and keep your valuables secure. Trying the local food is a must for an authentic experience!
+    `;
+  }
+
+  function showCountry(country) {
+    if (!country) return;
+    
+    // Preload flag image to prevent flicker
+    const preloadImg = new Image();
+    preloadImg.src = country.flags.svg || country.flags.png;
+    preloadImg.onload = () => {
+      countryFlag.src = preloadImg.src;
+    };
+    
+    countryNameEl.textContent = country.name.common;
+    countryFlag.alt = `Flag of ${country.name.common}`;
+    countryDetails.innerHTML = getDetails(country);
+    const [lat, lng] = country.latlng;
+    
+    // Reset map display
+    countryMap.style.display = 'block';
+    mapFallback.style.display = 'none';
+    
+    // Load map with error handling
+    countryMap.src = mapUrl(lat, lng);
+    generateAboutSections(country);
+    generateAdditionalContent(country);
+    
+    // Update SEO metadata
+    updatePageMetadata(country);
+  }
+
+  async function generateCountry() {
+    await loadCountries();
+    if (!countriesData.length) return alert("Could not load country data.");
+    const selectedRegion = regionFilter.value;
+    let candidates = (selectedRegion === 'all') ? countriesData : countriesData.filter(c => c.region === selectedRegion);
+    if (candidates.length === 0) {
+      alert(`No countries found for ${selectedRegion}. Showing from all regions.`);
+      candidates = countriesData;
+    }
+    const randomCountry = candidates[Math.floor(Math.random() * candidates.length)];
+    showCountry(randomCountry);
+  }
+
+  searchBtn.onclick = async () => {
+    const query = searchInput.value.trim().toLowerCase();
+    if (!query) return;
+    await loadCountries();
+    // Improved search to match any part of the country name
+    const found = countriesData.find(c => c.name.common.toLowerCase().includes(query));
+    if (found) {
+      regionFilter.value = 'all'; // Reset region filter when direct search is done
+      showCountry(found);
+      updatePageMetadata(found);
+    } else {
+      alert("No country found with that name.");
+    }
+    dropdownMenu.classList.remove('open');
+    searchInput.value = '';
+  };
+  searchInput.onkeydown = e => { if (e.key === "Enter") searchBtn.click(); };
+  generateBtn.onclick = generateCountry;
+
+  // Update map when region filter changes
+  regionFilter.addEventListener('change', generateCountry);
+
+  window.onload = async () => {
+    setupDarkMode();
+    
+    const params = new URLSearchParams(window.location.search);
+    const countryParam = params.get('country');
+    const regionParam = params.get('region');
+    await loadCountries();
+    let initialCountry = null;
+    if (countryParam) {
+        // Improved search to match any part of the country name
+        initialCountry = countriesData.find(c => c.name.common.toLowerCase().includes(countryParam.toLowerCase()));
+        if (!initialCountry) alert(`Country "${countryParam}" not found. Showing a random one.`);
+    }
+    if (!initialCountry && regionParam) {
+        regionFilter.value = regionParam;
+        const regionalCandidates = countriesData.filter(c => c.region === regionParam);
+        if (regionalCandidates.length > 0) {
+            initialCountry = regionalCandidates[Math.floor(Math.random() * regionalCandidates.length)];
+        } else {
+             alert(`Region "${regionParam}" not found. Showing a random one.`);
+        }
+    }
+    if (initialCountry) showCountry(initialCountry); else generateCountry();
+  };
+
+  function getFallbackCountries() {
+    return [
+      {"name":{"common":"Brazil"},"flags":{"svg":"https://flagcdn.com/br.svg"},"latlng":[-10.0,-55.0],"capital":["Brasília"],"region":"Americas","population":212559409,"area":8515767.0,"currencies":{"BRL":{"name":"Brazilian real","symbol":"R$"}}},
+      {"name":{"common":"Japan"},"flags":{"svg":"https://flagcdn.com/jp.svg"},"latlng":[36.0,138.0],"capital":["Tokyo"],"region":"Asia","population":125836021,"area":377930.0,"currencies":{"JPY":{"name":"Japanese yen","symbol":"¥"}}},
+      {"name":{"common":"Canada"},"flags":{"svg":"https://flagcdn.com/ca.svg"},"latlng":[60.0,-95.0],"capital":["Ottawa"],"region":"Americas","population":38005238,"area":9984670.0,"currencies":{"CAD":{"name":"Canadian dollar","symbol":"$"}}},
+      {"name":{"common":"Germany"},"flags":{"svg":"https://flagcdn.com/de.svg"},"latlng":[51.0,9.0],"capital":["Berlin"],"region":"Europe","population":83240525,"area":357114.0,"currencies":{"EUR":{"name":"Euro","symbol":"€"}}},
+      {"name":{"common":"India"},"flags":{"svg":"https://flagcdn.com/in.svg"},"latlng":[20.0,77.0],"capital":["New Delhi"],"region":"Asia","population":1380004385,"area":3287590.0,"currencies":{"INR":{"name":"Indian rupee","symbol":"₹"}}},
+      {"name":{"common":"South Africa"},"flags":{"svg":"https://flagcdn.com/za.svg"},"latlng":[-29.0,24.0],"capital":["Pretoria","Bloemfontein","Cape Town"],"region":"Africa","population":59308690,"area":1221037.0,"currencies":{"ZAR":{"name":"South African rand","symbol":"R"}}},
+      {"name":{"common":"Australia"},"flags":{"svg":"https://flagcdn.com/au.svg"},"latlng":[-27.0,133.0],"capital":["Canberra"],"region":"Oceania","population":25687041,"area":7692024.0,"currencies":{"AUD":{"name":"Australian dollar","symbol":"$"}}}
+    ];
+  }
+</script>
+</body>
+</html>

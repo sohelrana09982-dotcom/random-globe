@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- =================================================================== -->
+<!-- ============ PRIMARY SEO & SEARCH ENGINE META TAGS ================ -->
+<!-- =================================================================== -->
+<title>Geography & General Knowledge Quiz | Test Your World Knowledge with Random Globe</title>
+<meta name="description" content="Challenge yourself with our interactive geography and general knowledge quiz! Answer questions about world geography, history, science, and more to become a true trivia expert." />
+<meta name="keywords" content="geography quiz, general knowledge quiz, world quiz, capital cities quiz, flag quiz, random globe, learn geography, online quiz, brain games, trivia, educational quiz" />
+<link rel="canonical" href="https://www.yoursite.com/quiz.html" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"/>
+<meta name="author" content="Random Globe Team" />
+<meta name="theme-color" content="#0275d8" />
+
+<!-- =================================================================== -->
+<!-- ============ SOCIAL MEDIA SHARING (OPEN GRAPH & TWITTER) ========== -->
+<!-- =================================================================== -->
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Geography & General Knowledge Quiz | Test Your World Knowledge" />
+<meta property="og:description" content="How well do you know the world and beyond? Take our fun and challenging quiz to find out! Perfect for students, travelers, and trivia lovers." />
+<meta property="og:url" content="https://www.yoursite.com/quiz.html" />
+<meta property="og:site_name" content="Random Globe" />
+<meta property="og:image" content="https://www.yoursite.com/assets/og/random-globe-quiz-preview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Random Globe Quiz Challenge - Test your knowledge" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Geography & General Knowledge Quiz | Test Your World Knowledge" />
+<meta name="twitter:description" content="How well do you know the world and beyond? Take our fun and challenging quiz to find out! Perfect for students, travelers, and trivia lovers." />
+<meta name="twitter:image" content="https://www.yoursite.com/assets/og/random-globe-quiz-preview.jpg" />
+<meta name="twitter:image:alt" content="Random Globe Quiz Challenge - Test your knowledge" />
+
+<!-- =================================================================== -->
+<!-- ============ SCHEMA.ORG STRUCTURED DATA (FOR GOOGLE) ============== -->
+<!-- =================================================================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Random Globe Quiz",
+  "url": "https://www.yoursite.com/quiz.html",
+  "description": "Interactive geography and general knowledge quiz with diverse questions about world facts, history, and science",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web Browser",
+  "permissions": "browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Random Globe Team"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { 
+      "@type": "Question", 
+      "name": "What kind of questions are in the quiz?", 
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our quiz includes a wide variety of multiple-choice questions about world geography, history, science, and general knowledge. Questions are sourced from reliable databases and cover topics like capital cities, world flags, historical events, and scientific facts."
+      } 
+    },
+    { 
+      "@type": "Question", 
+      "name": "How is the score calculated?", 
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You get one point for every correct answer. The score tracker shows your total correct answers out of the total questions you have attempted. There's no penalty for wrong answers, so feel free to guess!"
+      } 
+    },
+    { 
+      "@type": "Question", 
+      "name": "Can I restart the quiz?", 
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! You can restart the quiz at any time by clicking the menu icon (☰) and selecting 'Restart Quiz'. This will reset your score and give you a fresh set of questions."
+      } 
+    }
+  ]
+}
+</script>
+
+<!-- Preload critical resources -->
+<link rel="preconnect" href="https://opentdb.com" crossorigin>
+<link rel="preload" href="https://img.icons8.com/color/48/000000/globe--v1.png" as="image">
+
+<style>
+  :root {
+    --blue: #0275d8; 
+    --red: #e74c3c; 
+    --green: #10b981; 
+    --orange: #ff9800;
+    --gray: #f4f4f4; 
+    --shadow: 0 2px 8px rgba(0,0,0,0.06);
+    --article-color-1: #e0f7fa; 
+    --article-color-2: #fff8e1; 
+    --article-color-3: #e8f5e9;
+  }
+  body { 
+    background: var(--gray); 
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif; 
+    color: #111; 
+    margin: 0; 
+    padding: 0; 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+  }
+  body.dark-mode { 
+    background: #111822; 
+    color: #e7e6eb; 
+  }
+  
+  .navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 14px 3vw; 
+    background: #fff; 
+    box-shadow: var(--shadow); 
+    position: relative; 
+  }
+  body.dark-mode .navbar { 
+    background: #181d24; 
+  }
+  .logo-wrapper { 
+    display: flex; 
+    flex-direction: column; 
+  }
+  .logo { 
+    display: flex; 
+    align-items: center; 
+    font-size: 2.2rem; 
+    font-weight: bold; 
+    text-decoration: none; 
+  }
+  .logo-subtitle { 
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    color: var(--blue); 
+    margin-top: -5px; 
+  }
+  body.dark-mode .logo-subtitle { 
+    color: #60a5fa; 
+  }
+  .globe-icon { 
+    width: 28px; 
+    height: 27px; 
+    margin-left: 8px; 
+  }
+  .btn { 
+    border: none; 
+    outline: none; 
+    border-radius: 24px; 
+    padding: 9px 18px; 
+    font-size: 1rem; 
+    font-weight: 500; 
+    cursor: pointer; 
+    box-shadow: 0 1px 3px #0001; 
+    transition: all 0.25s; 
+    text-decoration: none; 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+  }
+  .btn.red { 
+    background: var(--red); 
+    color: #fff; 
+  } 
+  .btn.green { 
+    background: var(--green); 
+    color: #fff; 
+  } 
+  .btn.black { 
+    background: #000; 
+    color: #fff; 
+  } 
+  .btn.blue { 
+    background: var(--blue); 
+    color: #fff; 
+  }
+  .btn.orange { 
+    background: var(--orange); 
+    color: #fff; 
+  }
+  .btn:hover { 
+    transform: scale(1.05); 
+  }
+  .nav-right { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+  }
+  .nav-links { 
+    display: flex; 
+    gap: 10px; 
+  }
+  .hamburger { 
+    background: none; 
+    border: none; 
+    font-size: 2em; 
+    cursor: pointer; 
+    color: inherit; 
+  }
+  .dropdown-menu { 
+    display: none; 
+    position: absolute; 
+    top: 100%; 
+    right: 0; 
+    margin-top: 8px; 
+    background: #fff; 
+    box-shadow: var(--shadow); 
+    border-radius: 10px; 
+    padding: 15px; 
+    z-index: 21; 
+    min-width: 200px; 
+    flex-direction: column; 
+    gap: 10px; 
+  }
+  body.dark-mode .dropdown-menu { 
+    background: #263145; 
+  }
+  .dropdown-menu.open { 
+    display: flex; 
+  }
+
+  .main-container { 
+    max-width: 800px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 0 15px; 
+    box-sizing: border-box; 
+  }
+  .quiz-container { 
+    background: #fff; 
+    border-radius: 14px; 
+    box-shadow: 0 4px 14px #0001; 
+    padding: 28px 36px; 
+    text-align: center; 
+  }
+  .quiz-title { 
+    font-size: 2.8rem; 
+    font-weight: bold; 
+    color: var(--blue); 
+    margin-bottom: 10px; 
+  }
+  .quiz-intro { 
+    font-size: 1.1rem; 
+    color: #555; 
+    margin-bottom: 25px; 
+    line-height: 1.6; 
+  }
+  #question-text { 
+    font-size: 1.5rem; 
+    line-height: 1.5; 
+    margin-bottom: 25px; 
+    min-height: 70px; 
+  }
+  #options-container { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px; 
+    margin-bottom: 20px; 
+  }
+  .option-btn { 
+    width: 100%; 
+    padding: 15px; 
+    font-size: 1.1rem; 
+    background: #e9ecef; 
+    border: 2px solid #ced4da; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    transition: all 0.2s; 
+  }
+  .option-btn:hover:not(:disabled) { 
+    background: #dee2e6; 
+    border-color: #adb5bd; 
+  }
+  .option-btn.correct { 
+    background-color: #d1fae5; 
+    border-color: var(--green); 
+    color: #064e3b; 
+    font-weight: bold; 
+  }
+  .option-btn.wrong { 
+    background-color: #fee2e2; 
+    border-color: var(--red); 
+    color: #991b1b; 
+    font-weight: bold; 
+  }
+  #feedback-text { 
+    font-size: 1.3rem; 
+    font-weight: bold; 
+    min-height: 30px; 
+    margin-bottom: 20px; 
+  }
+  #feedback-text.correct { 
+    color: var(--green); 
+  } 
+  #feedback-text.wrong { 
+    color: var(--red); 
+  }
+  .quiz-controls { 
+    display: flex; 
+    justify-content: space-around; 
+    align-items: center; 
+    flex-wrap: wrap; 
+    gap: 15px; 
+    margin-top: 20px; 
+  }
+  #next-question-btn, .btn-home, .btn-game { 
+    font-size: 1.2rem; 
+    padding: 14px 40px; 
+  }
+  #score-tracker { 
+    font-size: 1.2rem; 
+    font-weight: bold; 
+    margin-top: 20px; 
+    text-align: left; 
+  }
+
+  .article-grid { 
+    display: grid; 
+    grid-template-columns: 1fr; 
+    gap: 20px; 
+    margin-top: 30px; 
+  }
+  .article-card { 
+    padding: 25px; 
+    border-radius: 12px; 
+    text-align: left; 
+  }
+  .article-card h2 { 
+    margin-top: 0; 
+    font-size: 1.5rem; 
+  }
+  .article-card p, .article-card ul { 
+    font-size: 1.1rem; 
+    line-height: 1.7; 
+    margin: 0; 
+  }
+  .article-card ul { 
+    list-style-position: inside; 
+    padding-left: 5px; 
+    margin-top: 10px; 
+  }
+  .article-card.how-it-works { 
+    background-color: var(--article-color-1); 
+  }
+  .article-card.benefits { 
+    background-color: var(--article-color-2); 
+  }
+  .article-card.pro-tips { 
+    background-color: var(--article-color-3); 
+  }
+
+  /* New styles for blog links section */
+  .blog-links-section {
+    margin-top: 40px;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px #0001;
+  }
+  body.dark-mode .blog-links-section {
+    background: linear-gradient(135deg, #1e293b, #334155);
+  }
+  .blog-links-title {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: var(--blue);
+  }
+  body.dark-mode .blog-links-title {
+    color: #60a5fa;
+  }
+  .blog-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .blog-link-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  body.dark-mode .blog-link-card {
+    background: #1e293b;
+  }
+  .blog-link-card:hover {
+    transform: translateY(-5px);
+    text-decoration: none;
+    color: inherit;
+  }
+  .blog-link-title {
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--blue);
+  }
+  body.dark-mode .blog-link-title {
+    color: #60a5fa;
+  }
+  .blog-link-desc {
+    font-size: 0.95rem;
+    color: #555;
+    margin: 0;
+  }
+  body.dark-mode .blog-link-desc {
+    color: #cbd5e1;
+  }
+
+  body.dark-mode .quiz-container { 
+    background: #1e293b; 
+  }
+  body.dark-mode .quiz-title { 
+    color: #60a5fa; 
+  }
+  body.dark-mode .quiz-intro { 
+    color: #94a3b8; 
+  }
+  body.dark-mode #question-text { 
+    color: #cbd5e1; 
+  }
+  body.dark-mode .option-btn { 
+    background: #334155; 
+    border-color: #475569; 
+    color: #cbd5e1; 
+  }
+  body.dark-mode .option-btn:hover:not(:disabled) { 
+    background: #475569; 
+    border-color: #64748b; 
+  }
+  body.dark-mode .option-btn.correct { 
+    background-color: #103b2b; 
+    color: #a7f3d0; 
+  }
+  body.dark-mode .option-btn.wrong { 
+    background-color: #451515; 
+    color: #fecaca; 
+  }
+  body.dark-mode #score-tracker { 
+    color: #93c5fd; 
+  }
+  body.dark-mode .article-card.how-it-works { 
+    background-color: #1e3a5f; 
+  }
+  body.dark-mode .article-card.benefits { 
+    background-color: #4d3c24; 
+  }
+  body.dark-mode .article-card.pro-tips { 
+    background-color: #21422d; 
+  }
+
+  footer { 
+    background: #292f40; 
+    color: #fff; 
+    padding: 30px 0 40px 0; 
+    text-align: center; 
+    margin-top: 30px; 
+  }
+  .footer-btn-row { 
+    display: flex; 
+    justify-content: center; 
+    gap: 18px; 
+    margin-bottom: 18px; 
+    flex-wrap: wrap; 
+  }
+  .footer-btn { 
+    padding: 8px 16px; 
+    font-size: 0.9rem; 
+    border-radius: 12px; 
+    text-decoration: none; 
+    color: #fff; 
+    box-shadow: 0 2px 8px #0000004a; 
+    transition: transform 0.25s; 
+  }
+  .footer-btn.terms { 
+    background: linear-gradient(90deg,#06b6d4,#16e4ba); 
+  } 
+  .footer-btn.privacy { 
+    background: linear-gradient(90deg,#10b981,#16e4ba); 
+  } 
+  .footer-btn.contact { 
+    background: linear-gradient(90deg,#ec8c69,#ed6ea0); 
+  }
+  .footer-note { 
+    color: #ccc; 
+    font-size: 0.85rem; 
+  }
+  
+  @media (min-width: 901px) { 
+    .article-grid { 
+      grid-template-columns: 1fr 1fr 1fr; 
+    } 
+  }
+  @media (max-width: 768px) {
+    .nav-links { 
+      display: none; 
+    }
+    .dropdown-menu .nav-links-mobile { 
+      display: flex; 
+      flex-direction: column; 
+      width: 100%; 
+      gap: 10px; 
+    }
+    .logo { 
+      font-size: 1.8rem; 
+    }
+    #options-container { 
+      grid-template-columns: 1fr; 
+    }
+    .blog-links-grid {
+      grid-template-columns: 1fr;
+    }
+    #next-question-btn, .btn-home, .btn-game { 
+      width: 100%; 
+      min-width: auto; 
+    }
+    .quiz-controls { 
+      flex-direction: column; 
+    }
+  }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="logo-wrapper" style="text-decoration: none;">
+    <div class="logo">
+      <span style="color:#06b6d4">Random</span>
+      <span style="background: linear-gradient(90deg,#ff4e50,#ffdb3a,#00e3ae,#53a0fd,#ed6ea0,#ec8c69); -webkit-background-clip: text; color: transparent; margin-left: 6px;">Globe</span>
+      <img src="https://img.icons8.com/color/48/000000/globe--v1.png" class="globe-icon" alt="Random Globe Logo - World Icon" width="28" height="27" loading="lazy"/>
+    </div>
+    <div class="logo-subtitle">Quiz Challenge</div>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links">
+        <a href="index.html" class="btn red">Home</a>
+        <a href="country-details.html" class="btn green">Explore Countries</a>
+        <a href="compare.html" class="btn blue">Compare</a>
+        <a href="blog.html" class="btn black">Blog</a>
+    </div>
+    <button id="darkModeBtn" class="btn black">Dark Mode</button>
+    <div class="menu-container">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">☰</button>
+      <div class="dropdown-menu" id="dropdownMenu">
+         <div class="nav-links-mobile">
+            <a href="index.html" class="btn red" style="width: 100%;">Home</a>
+            <a href="country-details.html" class="btn green" style="width: 100%;">Explore Countries</a>
+            <a href="compare.html" class="btn blue" style="width: 100%;">Compare</a>
+            <a href="blog.html" class="btn black" style="width: 100%;">Blog</a>
+         </div>
+         <hr style="width:100%; border-color: #ffffff22; margin: 8px 0;">
+         <button id="restartQuizBtn" class="btn red" style="width: 100%;">Restart Quiz</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="main-container">
+    <div class="quiz-container">
+        <h1 class="quiz-title">Geography & General Knowledge Quiz</h1>
+        <p class="quiz-intro">Test your knowledge on world geography, history, science, and more. See if you can become a true trivia master! Challenge yourself with new questions every time.</p>
+        <div id="score-tracker">Score: 0 / 0</div>
+        <hr style="border: none; border-top: 1px solid #444; margin: 20px 0;">
+        <p id="question-text">Loading question...</p>
+        <div id="options-container"></div>
+        <p id="feedback-text" aria-live="polite"></p>
+        <div class="quiz-controls">
+            <button id="next-question-btn" class="btn green">Next Question</button>
+            <a href="index.html" class="btn red btn-home">Go to Home</a>
+            <a href="game.html" class="btn orange btn-game">Play Game</a>
+        </div>
+    </div>
+
+    <!-- New Blog Links Section -->
+    <div class="blog-links-section">
+        <h2 class="blog-links-title">Boost Your Knowledge with Our Articles</h2>
+        <div class="blog-links-grid">
+            <a href="/blog/learn-capitals.html" class="blog-link-card">
+                <h3 class="blog-link-title">Memorize Country Capitals</h3>
+                <p class="blog-link-desc">Learn mnemonics and techniques to remember all world capitals quickly.</p>
+            </a>
+            <a href="/blog/flag-stories.html" class="blog-link-card">
+                <h3 class="blog-link-title">What Flags Really Mean</h3>
+                <p class="blog-link-desc">Decode the symbols and colors of national flags from around the world.</p>
+            </a>
+            <a href="/blog/geography-quiz.html" class="blog-link-card">
+                <h3 class="blog-link-title">More Geography Quizzes</h3>
+                <p class="blog-link-desc">Test your knowledge further with our specialized geography challenges.</p>
+            </a>
+            <a href="/blog/facts-about-france.html" class="blog-link-card">
+                <h3 class="blog-link-title">Fascinating France Facts</h3>
+                <p class="blog-link-desc">Discover surprising insights about French culture, history, and geography.</p>
+            </a>
+        </div>
+    </div>
+
+    <div class="article-grid">
+        <div class="article-card how-it-works">
+            <h2>How Our Quiz Works</h2>
+            <p>Our quiz is powered by a live database, bringing you a diverse range of questions every time you play. We cover topics like <strong>Geography, History, Science, and Pop Culture</strong>. The questions are shuffled randomly, ensuring that no two quiz sessions are ever the same. Your goal is to answer correctly and watch your score grow!</p>
+            <p>Use our <a href="country-details.html" style="color: var(--blue);">country explorer</a> and <a href="compare.html" style="color: var(--blue);">comparison tool</a> to learn more about the world and improve your knowledge.</p>
+        </div>
+        <div class="article-card benefits">
+            <h2>More Than Just a Game</h2>
+            <p>Engaging in quizzes like this is a fantastic mental workout. It's proven to:
+            <ul>
+                <li><strong>Boost Memory:</strong> Recalling facts strengthens neural connections.</li>
+                <li><strong>Reduce Stress:</strong> It offers a fun and productive break from daily routines.</li>
+                <li><strong>Expand Knowledge:</strong> Learn new and exciting things with every question.</li>
+            </ul>
+            Challenge your friends and family to see who knows more!</p>
+        </div>
+        <div class="article-card pro-tips">
+            <h2>Become a Knowledge Pro</h2>
+            <p>Want to dominate the leaderboard? Use our website's other features to your advantage!
+            <ul>
+                <li>Struggled with a geography question? Use our <strong>'Explore Countries'</strong> tool to learn about a random country.</li>
+                <li>Curious about how two nations stack up? Our <strong>'Compare'</strong> tool gives you a side-by-side look.</li>
+                <li>Want to learn more? Check out our <a href="blog.html" style="color: var(--blue);">blog articles</a> for in-depth knowledge.</li>
+            </ul>
+            Turn every wrong answer into a learning opportunity!</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+  <div class="footer-btn-row">
+    <a href="terms.html" class="footer-btn terms">Terms & Conditions</a>
+    <a href="privacy.html" class="footer-btn privacy">Privacy Policy</a>
+    <a href="contact.html" class="footer-btn contact">Contact</a>
+    <a href="about_us.html" class="footer-btn contact">About Us</a>
+    <a href="blog.html" class="footer-btn contact">Blog</a>
+  </div>
+  <div class="footer-note">© 2025 Random Globe | Made with ❤ for trivia lovers | <a href="index.html" style="color: #ccc;">Explore more features</a></div>
+</footer>
+
+<script>
+  // --- UI Control Script ---
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const dropdownMenu = document.getElementById('dropdownMenu');
+  const navLinksDesktop = document.querySelector('.nav-links');
+  const darkModeBtn = document.getElementById('darkModeBtn');
+
+  // Initialize theme based on user preference
+  function initTheme() {
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const savedTheme = localStorage.getItem('theme');
+    
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      document.body.classList.add('dark-mode');
+      darkModeBtn.textContent = 'Light Mode';
+    } else {
+      document.body.classList.remove('dark-mode');
+      darkModeBtn.textContent = 'Dark Mode';
+    }
+  }
+
+  // Dark Mode Toggle
+  darkModeBtn.onclick = () => {
+    const isDarkMode = document.body.classList.toggle('dark-mode');
+    darkModeBtn.textContent = isDarkMode ? 'Light Mode' : 'Dark Mode';
+    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+  };
+
+  hamburgerBtn.onclick = e => { 
+    dropdownMenu.classList.toggle('open'); 
+    e.stopPropagation(); 
+  };
+  
+  window.addEventListener('click', e => { 
+    if (dropdownMenu.classList.contains('open') && !dropdownMenu.contains(e.target) && e.target !== hamburgerBtn) {
+      dropdownMenu.classList.remove('open');
+    }
+  });
+  
+  function handleNavLayout() {
+      const isMobile = window.innerWidth <= 768;
+      document.querySelector('.nav-links-mobile').style.display = isMobile ? 'flex' : 'none';
+      navLinksDesktop.style.display = isMobile ? 'none' : 'flex';
+  }
+  
+  window.addEventListener('resize', handleNavLayout);
+  handleNavLayout();
+  
+  // --- Quiz Logic Script ---
+  const questionText = document.getElementById('question-text');
+  const optionsContainer = document.getElementById('options-container');
+  const feedbackText = document.getElementById('feedback-text');
+  const nextQuestionBtn = document.getElementById('next-question-btn');
+  const scoreTracker = document.getElementById('score-tracker');
+  const restartQuizBtn = document.getElementById('restartQuizBtn');
+
+  let score = 0, questionsAttempted = 0, currentCorrectAnswer = '';
+  let questionBank = [], askedQuestionIndices = new Set();
+  
+  const shuffleArray = (array) => { 
+    for (let i = array.length - 1; i > 0; i--) { 
+      const j = Math.floor(Math.random() * (i + 1)); 
+      [array[i], array[j]] = [array[j], array[i]]; 
+    } 
+    return array; 
+  };
+  
+  const decodeHtml = (html) => { 
+    const txt = document.createElement("textarea"); 
+    txt.innerHTML = html; 
+    return txt.value; 
+  };
+
+  async function loadQuestions() {
+    const localQuestions = [
+      { 
+        question: "What is the capital of Japan?", 
+        options: ["Beijing", "Seoul", "Tokyo", "Bangkok"], 
+        answer: "Tokyo",
+        category: "Geography"
+      },
+      { 
+        question: "Which planet is known as the Red Planet?", 
+        options: ["Venus", "Mars", "Jupiter", "Saturn"], 
+        answer: "Mars",
+        category: "Science"
+      },
+      { 
+        question: "Who wrote 'Romeo and Juliet'?", 
+        options: ["Charles Dickens", "William Shakespeare", "Jane Austen", "Mark Twain"], 
+        answer: "William Shakespeare",
+        category: "Literature"
+      }
+    ];
+    
+    try {
+      const response = await fetch('https://opentdb.com/api.php?amount=50&type=multiple');
+      if (!response.ok) throw new Error('Network response failed.');
+      const data = await response.json();
+      const apiQuestions = data.results.map(q => ({
+        question: decodeHtml(q.question),
+        options: [...q.incorrect_answers.map(decodeHtml), decodeHtml(q.correct_answer)],
+        answer: decodeHtml(q.correct_answer),
+        category: decodeHtml(q.category)
+      }));
+      questionBank = shuffleArray(localQuestions.concat(apiQuestions));
+    } catch (error) {
+      console.error("API fetch failed. Using local questions.", error);
+      questionBank = localQuestions;
+    }
+  }
+
+  function startQuiz() {
+    score = 0;
+    questionsAttempted = 0;
+    askedQuestionIndices.clear();
+    updateScore();
+    generateQuestion();
+  }
+
+  function generateQuestion() {
+    if (askedQuestionIndices.size >= questionBank.length) {
+        alert("You've answered all available questions! The quiz will restart.");
+        startQuiz();
+        return;
+    }
+    
+    let randomIndex;
+    do { 
+      randomIndex = Math.floor(Math.random() * questionBank.length); 
+    } while (askedQuestionIndices.has(randomIndex));
+    
+    askedQuestionIndices.add(randomIndex);
+    const q = questionBank[randomIndex];
+    currentCorrectAnswer = q.answer;
+    questionText.textContent = q.question;
+    optionsContainer.innerHTML = '';
+    feedbackText.textContent = '';
+    feedbackText.className = '';
+    
+    // Update page title with category for SEO
+    document.title = `Quiz: ${q.category} | Random Globe`;
+    
+    shuffleArray(q.options).forEach(option => {
+        const button = document.createElement('button');
+        button.textContent = option;
+        button.classList.add('option-btn');
+        button.onclick = () => checkAnswer(option, button);
+        optionsContainer.appendChild(button);
+    });
+    
+    updateScore();
+    nextQuestionBtn.disabled = true;
+  }
+
+  function checkAnswer(selectedOption, button) {
+    // Immediately disable all buttons to prevent double-clicking
+    document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.disabled = true;
+    });
+    
+    questionsAttempted++;
+    
+    document.querySelectorAll('.option-btn').forEach(btn => {
+        if (btn.textContent === currentCorrectAnswer) btn.classList.add('correct');
+    });
+
+    if (selectedOption === currentCorrectAnswer) {
+        score++;
+        feedbackText.textContent = "Correct! Well done!";
+        feedbackText.className = 'correct';
+    } else {
+        button.classList.add('wrong');
+        feedbackText.textContent = `Incorrect! The correct answer is: ${currentCorrectAnswer}`;
+        feedbackText.className = 'wrong';
+    }
+    
+    updateScore();
+    nextQuestionBtn.disabled = false;
+  }
+
+  function updateScore() {
+    scoreTracker.textContent = `Score: ${score} / ${questionsAttempted}`;
+  }
+
+  nextQuestionBtn.onclick = generateQuestion;
+  restartQuizBtn.onclick = () => { 
+    dropdownMenu.classList.remove('open'); 
+    startQuiz(); 
+  };
+
+  window.onload = async () => { 
+    initTheme();
+    questionText.textContent = 'Loading a world of questions...';
+    nextQuestionBtn.disabled = true;
+    await loadQuestions(); 
+    startQuiz(); 
+  };
+</script>
+</body>
+</html>

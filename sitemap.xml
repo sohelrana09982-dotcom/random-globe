@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.yoursite.com/index.html</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.yoursite.com/game.html</loc>
+  </url>
+  <url>
+    <loc>https://www.yoursite.com/quiz.html</loc>
+  </url>
+  <url>
+    <loc>https://www.yoursite.com/compare.html</loc>
+  </url>
+  <url>
+    <loc>https://www.yoursite.com/country-details.html</loc>
+  </url>
+  <url>
+    <loc>https://www.yoursite.com/facts-about-france.html</loc>
+  </url>
+  <url>
+    <loc>https://www.yoursite.com/blog.html</loc>
+  </url>
+  <url>
+    <loc>https://www.yoursite.com/about.html</loc>
+  </url>
+  <url>
+    <loc>https://www.yoursite.com/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://www.yoursite.com/terms.html</loc>
+  </url>
+  <url>
+    <loc>https://www.yoursite.com/contact.html</loc>
+  </url>
+</urlset>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- =================================================================== -->
+  <!-- ============ PRIMARY SEO & SEARCH ENGINE META TAGS ================ -->
+  <!-- =================================================================== -->
+  <title>Contact Us – Random Globe | Get in Touch with Our Team</title>
+  <meta name="description" content="Get in touch with the Random Globe team. We welcome your feedback, support requests, partnership inquiries, and suggestions. Contact us via email or our upcoming form." />
+  <meta name="keywords" content="Contact random globe, support, feedback, partnership, get in touch, contact us, geography website contact, random globe team" />
+  <link rel="canonical" href="https://www.yoursite.com/contact.html" />
+  <meta name="robots" content="index, follow" /> 
+  <meta name="author" content="Random Globe Team" />
+  <meta name="theme-color" content="#2a5298" />
+
+  <!-- =================================================================== -->
+  <!-- ============ SOCIAL MEDIA SHARING (OPEN GRAPH & TWITTER) ========== -->
+  <!-- =================================================================== -->
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Contact Us | Get in Touch with Random Globe Team" />
+  <meta property="og:description" content="Get in touch with the Random Globe team. We welcome your feedback, support requests, partnership inquiries, and suggestions for our geography tools." />
+  <meta property="og:url" content="https://www.yoursite.com/contact.html" />
+  <meta property="og:site_name" content="Random Globe" />
+  <meta property="og:image" content="https://www.yoursite.com/assets/og/random-globe-contact-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Random Globe Contact Page - Get in Touch with Our Team" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact Us | Get in Touch with Random Globe Team" />
+  <meta name="twitter:description" content="Get in touch with the Random Globe team. We welcome your feedback, support requests, partnership inquiries, and suggestions for our geography tools." />
+  <meta name="twitter:image" content="https://www.yoursite.com/assets/og/random-globe-contact-preview.jpg" />
+  <meta name="twitter:image:alt" content="Random Globe Contact Page - Get in Touch with Our Team" />
+
+  <!-- =================================================================== -->
+  <!-- ============ SCHEMA.ORG STRUCTURED DATA (FOR GOOGLE) ============== -->
+  <!-- =================================================================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Random Globe",
+    "description": "Contact page for Random Globe geography website",
+    "url": "https://www.yoursite.com/contact.html",
+    "lastReviewed": "2025-08-22"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Random Globe",
+    "url": "https://www.yoursite.com/",
+    "logo": "https://www.yoursite.com/assets/logo.png",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "email": "rglobe392@gmail.com",
+      "availableLanguage": "English"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --blue: #0275d8;
+      --red: #e74c3c;
+      --green: #10b981;
+      --gray: #f4f4f4;
+      --shadow: 0 2px 8px rgba(0,0,0,0.06);
+      --dark-bg: #111822;
+      --dark-card: #181d24;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      background: var(--gray);
+      color: #111;
+      line-height: 1.7;
+    }
+    body.dark-mode {
+      background: var(--dark-bg);
+      color: #e7e6eb;
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 3vw;
+      background: #fff;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    body.dark-mode .navbar {
+      background: var(--dark-card);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 2.2rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .globe-icon {
+      width: 28px;
+      height: 27px;
+      margin-left: 8px;
+    }
+    .btn {
+      border: none;
+      outline: none;
+      border-radius: 24px;
+      padding: 9px 18px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 1px 3px #0001;
+      transition: all 0.25s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .btn.red {
+      background-color: var(--red);
+    }
+    .btn.green {
+      background-color: var(--green);
+    }
+    .btn.blue {
+      background-color: var(--blue);
+    }
+    .btn.black {
+      background-color: #000;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 10px;
+    }
+    .hamburger {
+      background: none;
+      border: none;
+      font-size: 2em;
+      cursor: pointer;
+      color: inherit;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      border-radius: 10px;
+      padding: 15px;
+      z-index: 21;
+      min-width: 250px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    body.dark-mode .dropdown-menu {
+      background: #263145;
+    }
+    .dropdown-menu.open {
+      display: flex;
+    }
+
+    .page-title-header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(90deg, #3a557c, #2e3e55);
+      color: #fff;
+    }
+    .page-title-header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    main {
+      max-width: 800px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 30px 35px;
+    }
+    h2 {
+      margin-top: 30px;
+      color: var(--blue);
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 8px;
+    }
+    
+    .contact-intro {
+      font-size: 1.1rem;
+      text-align: center;
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+    .contact-intro p {
+      margin: 10px 0;
+    }
+    .contact-methods {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+    .contact-card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    body.dark-mode .contact-card {
+      background: #1e293b;
+    }
+    .contact-card h3 {
+      margin-top: 0;
+      color: var(--blue);
+    }
+    body.dark-mode .contact-card h3 {
+      color: #60a5fa;
+    }
+    .contact-card p {
+      margin: 10px 0;
+    }
+    .email-link {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .email-link:hover {
+      background: #0269c2;
+      transform: translateY(-2px);
+    }
+    form {
+      display: grid;
+      gap: 15px;
+    }
+    form[disabled] {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    label {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: -5px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    button[type="submit"] {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.25s;
+    }
+    button[type="submit"]:disabled {
+      background-color: #aaa;
+      cursor: not-allowed;
+    }
+    
+    /* FAQ Section Styles */
+    .faq-section {
+      margin-top: 30px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      text-align: center;
+    }
+    body.dark-mode .faq-section {
+      background: #1e293b;
+    }
+    .faq-section h3 {
+      margin-top: 0;
+      color: var(--blue);
+    }
+    body.dark-mode .faq-section h3 {
+      color: #60a5fa;
+    }
+    .faq-section p {
+      margin: 10px 0;
+      color: #333;
+    }
+    body.dark-mode .faq-section p {
+      color: #e7e6eb;
+    }
+    .faq-section a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    body.dark-mode .faq-section a {
+      color: #60a5fa;
+    }
+    .faq-section a:hover {
+      text-decoration: underline;
+    }
+    
+    footer {
+      background: #292f40;
+      color: #fff;
+      padding: 30px 0;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-nav a {
+      color: #ddd;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover {
+      color: var(--blue);
+    }
+    .footer-note {
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    
+    body.dark-mode main {
+      background: var(--dark-card);
+      color: #f1f1f1;
+    }
+    body.dark-mode h2 {
+      color: #4fd1c5;
+      border-bottom-color: #374151;
+    }
+    body.dark-mode input, body.dark-mode textarea, body.dark-mode select {
+      background: #1e2b44;
+      color: #ddeeff;
+      border-color: #446ab3;
+    }
+    body.dark-mode input::placeholder, body.dark-mode textarea::placeholder {
+      color: #88a;
+    }
+    body.dark-mode main a {
+      color: #38bdf8;
+    }
+    
+    @media (min-width: 768px) {
+      .contact-methods {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .dropdown-menu .nav-links-mobile {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+      }
+      main {
+        padding: 20px;
+      }
+      .page-title-header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span style="color:#06b6d4">Random</span>
+      <span style="background: linear-gradient(90deg,#ff4e50,#ffdb3a,#00e3ae); -webkit-background-clip: text; color: transparent; margin-left: 6px;">Globe</span>
+      <img src="https://img.icons8.com/color/48/000000/globe--v1.png" class="globe-icon" alt="Random Globe Logo - World Icon" width="28" height="27" loading="lazy"/>
+    </a>
+    <div class="nav-right">
+      <div class="nav-links">
+          <a href="index.html" class="btn red">Home</a>
+          <a href="country-details.html" class="btn green">Explore</a>
+          <a href="blog.html" class="btn blue">Blog</a>
+          <a href="compare.html" class="btn blue">Compare</a>
+          <a href="quiz.html" class="btn green">Quiz</a>
+      </div>
+      <button id="darkModeBtn" class="btn black">Light Mode</button>
+      <div class="menu-container">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">☰</button>
+        <div class="dropdown-menu" id="dropdownMenu">
+           <div class="nav-links-mobile">
+              <a href="index.html" class="btn red" style="width: 100%;">Home</a>
+              <a href="country-details.html" class="btn green" style="width: 100%;">Explore</a>
+              <a href="blog.html" class="btn blue" style="width: 100%;">Blog</a>
+              <a href="compare.html" class="btn blue" style="width: 100%;">Compare</a>
+              <a href="quiz.html" class="btn green" style="width: 100%;">Quiz</a>
+           </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-title-header">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you!</p>
+  </header>
+  
+  <main>
+    <div class="contact-intro">
+      <p>We value the feedback and questions from our community. Whether you've encountered a technical issue, found a piece of information that seems incorrect, have a suggestion for a new feature, or are interested in a partnership, we're here to listen.</p>
+      <p>Our team is committed to providing the best geography learning experience and we appreciate your input to help us improve.</p>
+    </div>
+
+    <div class="contact-methods">
+      <div class="contact-card">
+        <h3>Email Us Directly</h3>
+        <p>The fastest way to reach our team is by sending an email directly to:</p>
+        <a href="mailto:rglobe392@gmail.com" class="email-link">rglobe392@gmail.com</a>
+        <p>We aim to respond within 2-3 business days.</p>
+      </div>
+      
+      <div class="contact-card">
+        <h3>Response Time</h3>
+        <p>We typically respond to inquiries within:</p>
+        <ul style="text-align: left; padding-left: 20px;">
+          <li><strong>24-48 hours</strong> for urgent technical issues</li>
+          <li><strong>2-3 business days</strong> for general inquiries</li>
+          <li><strong>3-5 business days</strong> for partnership requests</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Send Us a Message <span style="font-size: 1.1rem; color: #999;">(Coming Soon)</span></h2>
+    <p>We're working on a contact form to make it even easier to get in touch. In the meantime, please use the email address above.</p>
+    
+    <form name="contact-form" id="contactForm" disabled>
+      <label for="name">Your Name</label>
+      <input id="name" name="name" type="text" placeholder="Enter your full name" required disabled />
+
+      <label for="email">Your Email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required disabled />
+
+      <label for="topic">Reason for Contact</label>
+      <select id="topic" name="topic" required disabled>
+        <option value="" selected disabled>Select a reason</option>
+        <option value="support">General Support & Help</option>
+        <option value="feedback">Feedback & Suggestions</option>
+        <option value="bug">Report a Bug</option>
+        <option value="partnership">Partnership Inquiry</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="message">Your Message</label>
+      <textarea id="message" name="message" rows="6" placeholder="Please write your message here..." required disabled></textarea>
+
+      <button type="submit" disabled>Send Message</button>
+    </form>
+    
+    <div class="faq-section">
+      <h3>Frequently Asked Questions</h3>
+      <p>Before contacting us, you might find answers in our <a href="blog.html">Blog</a>, <a href="terms.html">Terms & Conditions</a> or <a href="privacy.html">Privacy Policy</a> pages.</p>
+    </div>
+  </main>
+  
+  <footer>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="terms.html">Terms & Conditions</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="about_us.html">About Us</a>
+    </nav>
+    <div class="footer-note">© 2025 Random Globe — All rights reserved. | <a href="index.html" style="color: #ccc;">Explore the world with us</a></div>
+  </footer>
+
+  <script>
+    // Universal UI Script
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const navLinksDesktop = document.querySelector('.nav-links');
+
+    hamburgerBtn.onclick = (e) => {
+        dropdownMenu.classList.toggle('open');
+        e.stopPropagation();
+    };
+    
+    window.addEventListener('click', (e) => {
+        if (dropdownMenu.classList.contains('open') && !dropdownMenu.contains(e.target) && e.target !== hamburgerBtn) {
+            dropdownMenu.classList.remove('open');
+        }
+    });
+
+    function handleNavLayout() {
+        const isMobile = window.innerWidth <= 768;
+        const mobileMenuLinks = document.querySelector('.dropdown-menu .nav-links-mobile');
+        if (mobileMenuLinks) mobileMenuLinks.style.display = isMobile ? 'flex' : 'none';
+        if (navLinksDesktop) navLinksDesktop.style.display = isMobile ? 'none' : 'flex';
+    }
+    
+    window.addEventListener('resize', handleNavLayout);
+    handleNavLayout();
+
+    const darkModeBtn = document.getElementById('darkModeBtn');
+    darkModeBtn.onclick = () => {
+        document.body.classList.toggle('dark-mode');
+        darkModeBtn.textContent = document.body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
+    };
+  </script>
+</body>
+</html>
